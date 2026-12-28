@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import ui
-from analysis import ai_policy, enforcement, fairness, mitigation, federal_register as fr, filings, market, political_money as pm, rule_study, scorecard, semantic, themes
+from analysis import ai_policy, enforcement, fairness, mitigation, federal_register as fr, filings, lda, market, political_money as pm, rule_study, scorecard, semantic, themes
 
 ROOT = Path(__file__).parent
 REAL, DEMO, PUBLIC = ROOT / "data" / "real", ROOT / "data" / "demo", ROOT / "data" / "public"
@@ -316,6 +316,29 @@ with tab_firm:
             fig_t.update_yaxes(autorange="reversed")
             fig_t.update_layout(height=70 + 34 * len(tp_f.head(6)), bargap=0.3)
             st.plotly_chart(fig_t, width="stretch")
+
+    door_file = PUBLIC / "lobbying_revolving.csv"
+    if door_file.exists():
+        door = pd.read_csv(door_file).query("firm == @firm").sort_values("year")
+        door = door[door["year"] < pd.Timestamp.today().year]   # the current year is partial
+        if not door.empty:
+            st.subheader("Revolving door")
+            last = door.iloc[-1]
+            yr = int(last["year"])
+            c1, c2 = st.columns(2)
+            c1.metric(f"Lobbyists listed, {yr}", int(last["lobbyists"]))
+            c2.metric("Disclosed an earlier government job",
+                      f"{int(last['former_government'])} ({last['former_government'] / last['lobbyists']:.0%})")
+            long_d = door.melt(id_vars="year", value_vars=list(lda.GOV_BACKGROUND), var_name="background", value_name="people")
+            fig_d = px.bar(long_d, x="year", y="people", facet_col="background", title="Former officials by where they worked",
+                           labels={"people": "", "year": ""})
+            fig_d.update_traces(marker_color=ui.NAVY, hovertemplate="%{x}: %{y} lobbyists<extra></extra>")
+            fig_d.update_xaxes(dtick=1, tickformat="d")
+            fig_d.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
+            st.plotly_chart(fig_d, width="stretch")
+            st.caption("From the 'covered position' field of Senate lobbying filings, matched by keyword, including outside "
+                       "lobbying firms. One person can fall in more than one group. Filers may leave the field blank, so "
+                       "these counts are a floor.")
 
     st.subheader("Filing risk language")
     fl = scorecard.filing_language(firm, scored)

@@ -1,6 +1,6 @@
 import pandas as pd
 
-from analysis import scorecard
+from analysis import lda, scorecard
 
 
 def test_giving_and_lobbying_uses_only_shared_years():
@@ -33,3 +33,23 @@ def test_lobbying_topics_skips_newest_year():
 def test_enforcement_summary():
     e = pd.DataFrame({"ticker": ["GS", "GS", "C"], "amount_usd": [1.0, 2.0, 7.0]})
     assert scorecard.enforcement_summary("GS", e) == {"count": 2, "amount": 3.0}
+
+
+def _filing(year, people):
+    return {"filing_year": year, "lobbying_activities": [{"lobbyists": [
+        {"lobbyist": {"first_name": f, "last_name": l}, "covered_position": j} for f, l, j in people]}]}
+
+
+def test_revolving_door_carries_a_job_across_years_and_counts_people_once():
+    out = lda.revolving_door([
+        _filing(2023, [("Ann", "Lee", "Counsel, Senate Banking Committee"), ("Bo", "Ray", "N/A")]),
+        _filing(2024, [("ANN", "LEE", ""), ("Cy", "Fox", "Attorney, SEC")]),
+        _filing(2024, [("Ann", "Lee", None)]),
+    ], "A").set_index("year")
+    assert out.loc[2023, ["lobbyists", "former_government", "Congress"]].tolist() == [2, 1, 1]
+    assert out.loc[2024, ["lobbyists", "former_government", "Financial regulator or Treasury"]].tolist() == [2, 2, 1]
+
+
+def test_secretary_abbreviation_is_not_the_sec():
+    out = lda.revolving_door([_filing(2024, [("Di", "Orr", "Sec. to the Mayor")])], "A")
+    assert out["Financial regulator or Treasury"].iloc[0] == 0
