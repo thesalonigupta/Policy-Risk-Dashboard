@@ -303,6 +303,40 @@ with tab_firm:
                 for r in newer.itertuples():
                     st.caption(f"Lobbying reported for {r.year}: {ui.money(r.spend)} across {r.filings} filings. "
                                "The donation data does not cover that year, so it has no donation bar.")
+    pac_file = PUBLIC / "pac_spending.csv"
+    if pac_file.exists():
+        pac_f = pd.read_csv(pac_file).query("firm == @firm")
+        if not pac_f.empty:
+            st.subheader("Company PAC spending")
+            cyc = st.radio("Election cycle", sorted(pac_f["cycle"].unique(), reverse=True),
+                           format_func=lambda y: f"{y - 1}-{y}", horizontal=True, key="sc_cycle")
+            pc = pac_f[pac_f["cycle"] == cyc]
+            total = pc["amount"].sum()
+            camp = pc[pc["kind"] == "Candidate campaigns"]
+            c1, c2, c3 = st.columns(3)
+            c1.metric("PAC contributions", ui.money(total))
+            c2.metric("To campaigns of banking-panel members", f"{pc.loc[pc['on_banking_panel'], 'amount'].sum() / total:.0%}")
+            by_party = camp.dropna(subset=["party"]).groupby("party")["amount"].sum()
+            two = by_party.get("Republican", 0) + by_party.get("Democrat", 0)
+            c3.metric("Republican share, sitting members", f"{by_party.get('Republican', 0) / two:.0%}" if two else "n/a")
+            kinds = pc.groupby("kind", as_index=False)["amount"].sum().sort_values("amount", ascending=False)
+            fig_k = px.bar(kinds, x="amount", y="kind", orientation="h", title="Where the PAC money went",
+                           labels={"amount": "", "kind": ""})
+            fig_k.update_traces(marker_color=ui.NAVY, text=[ui.money(v) for v in kinds["amount"]], textposition="outside",
+                                cliponaxis=False, hovertemplate="%{y}: $%{x:,.0f}<extra></extra>")
+            fig_k.update_xaxes(visible=False)
+            fig_k.update_yaxes(autorange="reversed")
+            fig_k.update_layout(height=70 + 34 * len(kinds), bargap=0.3)
+            st.plotly_chart(fig_k, width="stretch")
+            with st.expander("Top PAC recipients"):
+                top_p = pc.nlargest(15, "amount")[["recipient", "kind", "member", "party", "on_banking_panel", "amount"]]
+                st.dataframe(top_p.assign(amount=top_p["amount"].map("${:,.0f}".format)).fillna("").rename(columns={
+                    "recipient": "Recipient", "kind": "Type", "member": "Member", "party": "Party",
+                    "on_banking_panel": "Banking panel", "amount": "Given"}), hide_index=True, width="stretch")
+            st.caption("From FEC bulk files. The company PAC is funded by employees, so this is where much of the 'own PAC' "
+                       "donation money goes next; do not add the two together. Members are linked by FEC candidate id, using "
+                       "today's sitting members and committee seats. Leadership PACs and parties are never counted as a member.")
+
     topics_file = PUBLIC / "lobbying_topics.csv"
     if topics_file.exists():
         tp_f = scorecard.lobbying_topics(firm, pd.read_csv(topics_file))

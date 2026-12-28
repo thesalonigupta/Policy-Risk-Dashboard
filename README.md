@@ -26,7 +26,7 @@ The **Firm scorecard** tab opens first and summarizes one core firm: donations v
 - `refresh_data.py` pulls recent significant rules from the Federal Register API (`data/public/fed_register.csv`) and extends `data/real/prices.csv` through today.
 - `.github/workflows/refresh-data.yml` runs it daily and commits any change, which redeploys the app. Trigger it by hand from the repo's Actions tab ("Run workflow").
 - The Market tab can run its event study on any of those rules, on landmark events, or on a custom date.
-- Some data is static and refreshed by hand: `python fetch_lobbying_issues.py` (LDA issue summaries and former-government-official counts), `python build_committee_links.py` (member and committee links; hand-checked mapping inside), `data/public/ai_events.csv` and `data/public/enforcement_events.csv` (hand-checked events, each with a source link).
+- Some data is static and refreshed by hand: `python fetch_lobbying_issues.py` (LDA issue summaries and former-government-official counts), `python fetch_pac_spending.py` (company PAC contributions from FEC bulk files), `python build_committee_links.py` (member and committee links; hand-checked mapping inside), `data/public/ai_events.csv` and `data/public/enforcement_events.csv` (hand-checked events, each with a source link).
 
 ## Run it
 

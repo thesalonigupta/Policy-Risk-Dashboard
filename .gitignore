@@ -7,3 +7,4 @@ filings_cache/
 # raw donor-level data stays on the author computer; app reads data/public/
 data/real/donations.csv
 data/real/employer_audit.csv
+pac_cache/
