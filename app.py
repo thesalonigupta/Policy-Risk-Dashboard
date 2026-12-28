@@ -280,17 +280,42 @@ with tab_firm:
             c1.metric(f"Employee donations, {span}", ui.money(gl["donations"]))
             c2.metric(f"Company lobbying, {span}", ui.money(gl["lobbying"]))
             c3.metric("Lobbying per $1 of donations", f"${gl['ratio']:.2f}" if gl["ratio"] is not None else "n/a")
+            d_yr = summ["employer_year"].query("employer == @firm").groupby("year", as_index=False)["total"].sum()
+            l_yr = pd.read_csv(lbf_path).query("firm == @firm")[["year", "spend"]]
+            if live_path.exists():   # add lobbying for years newer than the donation data
+                extra = pd.read_csv(live_path).query("firm == @firm and year > @gl['years'][-1]")[["year", "spend"]]
+                l_yr = pd.concat([l_yr, extra])
+            money_long = pd.concat([
+                d_yr.rename(columns={"total": "amount"}).assign(kind="Employee donations"),
+                l_yr.rename(columns={"spend": "amount"}).assign(kind="Company lobbying"),
+            ]).assign(year=lambda d: d["year"].astype(int).astype(str)).sort_values("year")
+            fig_m = px.bar(money_long, x="year", y="amount", color="kind", barmode="group",
+                           color_discrete_map={"Employee donations": ui.NAVY, "Company lobbying": ui.BRICK},
+                           title="Donations and lobbying by year", labels={"amount": "", "year": "", "kind": ""})
+            fig_m.update_yaxes(tickprefix="$", tickformat="~s")
+            fig_m.update_xaxes(type="category", categoryorder="category ascending")
+            fig_m.update_traces(hovertemplate="%{fullData.name}, %{x}: $%{y:,.0f}<extra></extra>")
+            fig_m.update_layout(legend=dict(orientation="h", y=-0.15), bargroupgap=0.08)
+            st.plotly_chart(fig_m, width="stretch")
             if live_path.exists():
                 live = pd.read_csv(live_path)
                 newer = live[(live["firm"] == firm) & (live["year"] > gl["years"][-1])].sort_values("year")
                 for r in newer.itertuples():
-                    st.caption(f"Lobbying reported for {r.year}: {ui.money(r.spend)} across {r.filings} filings.")
+                    st.caption(f"Lobbying reported for {r.year}: {ui.money(r.spend)} across {r.filings} filings. "
+                               "The donation data does not cover that year, so it has no donation bar.")
     topics_file = PUBLIC / "lobbying_topics.csv"
     if topics_file.exists():
         tp_f = scorecard.lobbying_topics(firm, pd.read_csv(topics_file))
         if not tp_f.empty:
-            st.markdown(f"**Lobbying topics, {int(tp_f['year'].iloc[0])}:** " + ", ".join(
-                f"{r.topic} ({r.share:.0%} of activities)" for r in tp_f.head(4).itertuples()))
+            fig_t = px.bar(tp_f.head(6), x="share", y="topic", orientation="h",
+                           title=f"Lobbying topics, {int(tp_f['year'].iloc[0])}: share of activities",
+                           labels={"share": "", "topic": ""})
+            fig_t.update_traces(marker_color=ui.NAVY, texttemplate="%{x:.0%}", textposition="outside", cliponaxis=False,
+                                hovertemplate="%{y}: %{x:.1%} of activities<extra></extra>")
+            fig_t.update_xaxes(visible=False)
+            fig_t.update_yaxes(autorange="reversed")
+            fig_t.update_layout(height=70 + 34 * len(tp_f.head(6)), bargap=0.3)
+            st.plotly_chart(fig_t, width="stretch")
 
     st.subheader("Filing risk language")
     fl = scorecard.filing_language(firm, scored)
@@ -300,6 +325,17 @@ with tab_firm:
         for col, r in zip(st.columns(len(fl)), fl.itertuples()):
             col.metric(f"{r.category}, FY{r.year}", f"{r.per_1k:.1f}",
                        None if pd.isna(r.change) else f"{r.change:+.1f} vs. prior filing", delta_color="off")
+        hist = scored[scored["company"] == firm].melt(
+            id_vars="year", value_vars=[f"{c}_per_1k" for c in filings.LEXICONS], var_name="category", value_name="per_1k")
+        hist = hist.assign(category=hist["category"].str.replace("_per_1k", "")).sort_values("year")
+        fig_f = px.line(hist, x="year", y="per_1k", facet_col="category", facet_col_spacing=0.07, markers=True,
+                        title="Over time (each panel has its own scale)", labels={"per_1k": "", "year": ""})
+        fig_f.update_traces(line=dict(color=ui.NAVY, width=2), marker=dict(size=8),
+                            hovertemplate="FY%{x}: %{y:.1f} per 1,000 words<extra></extra>")
+        fig_f.update_yaxes(matches=None, showticklabels=True, rangemode="tozero")
+        fig_f.update_xaxes(dtick=1, tickformat="d", tickangle=-45)
+        fig_f.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
+        st.plotly_chart(fig_f, width="stretch")
         st.caption("Mentions per 1,000 words in the 10-K risk factors. It measures how much a topic is discussed, not how risky the firm is.")
 
     st.subheader("Enforcement actions")
@@ -336,9 +372,23 @@ with tab_firm:
                 res = market.event_study(prices_saved, firm_tk, "XLF", ev.date)
             except ValueError:
                 continue
-            rows.append({"Date": ev.date, "Event": ev.event, "Abnormal return": f"{res['car']:+.1%}", "t-stat": f"{res['t_stat']:.2f}"})
+            rows.append({"Date": ev.date, "Event": ev.event, "car": res["car"], "t-stat": f"{res['t_stat']:.2f}"})
         if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            react = pd.DataFrame(rows).sort_values("Date")
+            react["label"] = react["Date"] + "  " + react["Event"]
+            fig_r = px.bar(react, x="car", y="label", orientation="h", title="Abnormal return around each event",
+                           labels={"car": "", "label": ""})
+            fig_r.update_traces(marker_color=[ui.TEAL if v >= 0 else ui.BRICK for v in react["car"]],
+                                texttemplate="%{x:+.1%}", textposition="outside", cliponaxis=False,
+                                hovertemplate="%{y}: %{x:+.1%}<extra></extra>")
+            pad = max(react["car"].abs().max() * 1.3, 0.01)
+            fig_r.update_xaxes(range=[-pad, pad], tickformat=".0%", zeroline=True, zerolinecolor="#6B6558")
+            fig_r.update_yaxes(autorange="reversed")
+            fig_r.update_layout(height=80 + 38 * len(react), bargap=0.3)
+            st.plotly_chart(fig_r, width="stretch")
+            with st.expander("Table with t-stats"):
+                st.dataframe(react[["Date", "Event", "car", "t-stat"]].assign(car=react["car"].map("{:+.1%}".format))
+                             .rename(columns={"car": "Abnormal return"}), hide_index=True, width="stretch")
             st.caption("Return relative to the financials fund (XLF). Association around a date, not proof the event caused it.")
         else:
             st.info("Not enough price data around these events.")
