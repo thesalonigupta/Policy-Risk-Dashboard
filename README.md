@@ -66,8 +66,8 @@ Employer is self-reported, so each firm appears under many spellings (JPMorgan a
 (the FEC employer filter accepts several names), pass all the files for a firm together, and the script:
 
 - keeps only rows whose employer matches the firm's pattern in `FIRM_PATTERNS` (FEC's search is broad: "Goldman" also
-  returns law firms and surnames, "Black Rock" returns an RV village). `data/real/employer_audit.csv` lists every
-  spelling kept or dropped with row counts so the choices can be reviewed;
+  returns law firms and surnames, "Black Rock" returns an RV village). It also writes `data/real/employer_audit.csv`
+  (local only, gitignored), which lists every spelling kept or dropped with row counts so the choices can be reviewed;
 - de-duplicates overlapping exports on FEC `sub_id`;
 - drops FEC "memo" lines (they duplicate other rows) and keeps refunds so totals net out;
 - replaces donor names with short hashed IDs so the dataset never lists individuals.
