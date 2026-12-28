@@ -53,3 +53,9 @@ def test_revolving_door_carries_a_job_across_years_and_counts_people_once():
 def test_secretary_abbreviation_is_not_the_sec():
     out = lda.revolving_door([_filing(2024, [("Di", "Orr", "Sec. to the Mayor")])], "A")
     assert out["Financial regulator or Treasury"].iloc[0] == 0
+
+
+def test_abbreviated_executive_branch_jobs_are_matched():
+    for job in ["Counsel, US Dept. of Commerce", "Dir., WH Office", "Associate Director, OMB", "Specialist - FTC"]:
+        out = lda.revolving_door([_filing(2024, [("A", "B", job)])], "A")
+        assert out["White House or other agency"].iloc[0] == 1, job

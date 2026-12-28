@@ -22,12 +22,13 @@ BlackRock,2025,ENV,Environment/Superfund,4
 BlackRock,2025,FIN,Financial Institutions/Investments/Securities,46
 BlackRock,2025,RET,Retirement,36
 BlackRock,2025,TAX,Taxation/Internal Revenue Code,16
-BlackRock,2026,BAN,Banking,9
-BlackRock,2026,CPI,Computer Industry,2
-BlackRock,2026,ENG,Energy/Nuclear,1
-BlackRock,2026,FIN,Financial Institutions/Investments/Securities,22
-BlackRock,2026,RET,Retirement,18
-BlackRock,2026,TAX,Taxation/Internal Revenue Code,7
+BlackRock,2026,BAN,Banking,12
+BlackRock,2026,CPI,Computer Industry,3
+BlackRock,2026,ENG,Energy/Nuclear,3
+BlackRock,2026,ENV,Environment/Superfund,1
+BlackRock,2026,FIN,Financial Institutions/Investments/Securities,30
+BlackRock,2026,RET,Retirement,24
+BlackRock,2026,TAX,Taxation/Internal Revenue Code,11
 Goldman Sachs,2021,BAN,Banking,4
 Goldman Sachs,2021,ECN,Economics/Economic Development,4
 Goldman Sachs,2021,FIN,Financial Institutions/Investments/Securities,21
@@ -57,11 +58,11 @@ Goldman Sachs,2025,FIN,Financial Institutions/Investments/Securities,21
 Goldman Sachs,2025,SMB,Small Business,1
 Goldman Sachs,2025,TAX,Taxation/Internal Revenue Code,12
 Goldman Sachs,2025,TRD,Trade (domestic/foreign),4
-Goldman Sachs,2026,BAN,Banking,2
-Goldman Sachs,2026,ECN,Economics/Economic Development,2
-Goldman Sachs,2026,FIN,Financial Institutions/Investments/Securities,10
-Goldman Sachs,2026,TAX,Taxation/Internal Revenue Code,6
-Goldman Sachs,2026,TRD,Trade (domestic/foreign),2
+Goldman Sachs,2026,BAN,Banking,3
+Goldman Sachs,2026,ECN,Economics/Economic Development,3
+Goldman Sachs,2026,FIN,Financial Institutions/Investments/Securities,15
+Goldman Sachs,2026,TAX,Taxation/Internal Revenue Code,9
+Goldman Sachs,2026,TRD,Trade (domestic/foreign),3
 JPMorgan Chase,2021,AGR,Agriculture,4
 JPMorgan Chase,2021,BAN,Banking,16
 JPMorgan Chase,2021,BUD,Budget/Appropriations,4
@@ -112,16 +113,17 @@ JPMorgan Chase,2025,HOM,Homeland Security,4
 JPMorgan Chase,2025,SMB,Small Business,4
 JPMorgan Chase,2025,TAX,Taxation/Internal Revenue Code,20
 JPMorgan Chase,2025,TOU,Travel/Tourism,4
-JPMorgan Chase,2026,AGR,Agriculture,2
-JPMorgan Chase,2026,BAN,Banking,17
+JPMorgan Chase,2026,AGR,Agriculture,3
+JPMorgan Chase,2026,BAN,Banking,22
 JPMorgan Chase,2026,BUD,Budget/Appropriations,4
-JPMorgan Chase,2026,CSP,Consumer Issues/Safety/Products,2
-JPMorgan Chase,2026,DEF,Defense,2
-JPMorgan Chase,2026,ENG,Energy/Nuclear,1
-JPMorgan Chase,2026,FIN,Financial Institutions/Investments/Securities,19
-JPMorgan Chase,2026,HOM,Homeland Security,4
+JPMorgan Chase,2026,CSP,Consumer Issues/Safety/Products,3
+JPMorgan Chase,2026,DEF,Defense,3
+JPMorgan Chase,2026,ENG,Energy/Nuclear,2
+JPMorgan Chase,2026,FIN,Financial Institutions/Investments/Securities,24
+JPMorgan Chase,2026,HOM,Homeland Security,5
 JPMorgan Chase,2026,HOU,Housing,2
-JPMorgan Chase,2026,PHA,Pharmacy,1
-JPMorgan Chase,2026,SMB,Small Business,2
-JPMorgan Chase,2026,TAX,Taxation/Internal Revenue Code,10
-JPMorgan Chase,2026,TOU,Travel/Tourism,2
+JPMorgan Chase,2026,PHA,Pharmacy,2
+JPMorgan Chase,2026,SCI,Science/Technology,1
+JPMorgan Chase,2026,SMB,Small Business,3
+JPMorgan Chase,2026,TAX,Taxation/Internal Revenue Code,13
+JPMorgan Chase,2026,TOU,Travel/Tourism,3

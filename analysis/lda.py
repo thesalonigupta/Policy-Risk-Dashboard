@@ -80,9 +80,9 @@ def by_keyword(acts: pd.DataFrame) -> pd.DataFrame:
 
 # Where a lobbyist used to work, judged from the free-text "covered position" field. One job can match several.
 GOV_BACKGROUND = {
-    "Congress": r"(?i:\bsenat|\bsen\.|\brep\.|representative|congress|\bhouse\b(?! office)|committee|legislative|speaker|whip\b)",
+    "Congress": r"(?i:\bsenat|\bsen\b|\bleader\b|\brep\.|representative|congress|\bhouse\b(?! office)|committee|legislative|speaker|whip\b)",
     "Financial regulator or Treasury": r"(?i:treasury|federal reserve|securities and exchange|\bfdic\b|\bcftc\b|\bcfpb\b|comptroller of the currency|consumer financial)|\bSEC\b|\bOCC\b",
-    "White House or other agency": r"(?i:white house|president|\bdep(?:t\.|artment)\b|\bdep't|u\.?s\.? trade|\bustr\b|\bagency\b|administration|\bomb\b)",
+    "White House or other agency": r"(?i:white house|president|\bdept\b|department|\bdep't|u\.?s\.? trade|\bagency\b|administration|office of management|assistant secretary|accounting office)|\bWH\b|\bOMB\b|\bUSTR\b|\bFTC\b|\bFEC\b|\bDOJ\b|\bDOL\b|\bHUD\b|\bDOC\b|\bEPA\b",
 }
 _BLANK = {"", "n/a", "na", "none", "no", "not applicable"}
 
