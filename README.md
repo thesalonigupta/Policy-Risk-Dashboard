@@ -8,6 +8,8 @@ A Streamlit dashboard that connects political money, regulation, company disclos
 
 **License:** [MIT](LICENSE). The license covers the code only; the underlying data comes from public sources (FEC, Senate LDA, SEC, Federal Register) under their own terms.
 
+The **Firm scorecard** tab opens first and summarizes one core firm: donations vs. lobbying, lobbying topics, filing language, enforcement actions and stock reactions to landmark events. It has no composite score.
+
 1. **Political money**: employee contributions by sector and year, top committees, donor concentration, a coordinated-giving screen, employee giving vs. company lobbying, **lobbying by issue** (Senate LDA filings: issue codes and topics such as AI, crypto and capital rules), and **which donations reach members of the banking committees** (recipient committees linked to sitting members and their House Financial Services / Senate Banking seats).
 2. **Market reaction**: event study of abnormal returns (market model, CAR, rough t-stat) with a placebo test, window comparison and all-firm reaction chart. Events can be landmark dates, the latest regulator rules from the Federal Register, or a custom date. Also a **cross-rule study** (do some agencies or rule types matter more, tested against random dates) and **enforcement actions** against single firms (SEC, CFPB, Fed, OCC; each linked to the agency release).
 3. **Filing risk language**: AI, regulatory and political language in 10-K risk sections, per 1,000 words, with the matching sentences, a peer comparison and a year-over-year view of added and dropped sentences.
@@ -32,7 +34,7 @@ A Streamlit dashboard that connects political money, regulation, company disclos
 pip install -r requirements.txt
 python make_demo_data.py        # creates data/demo/*.csv
 streamlit run app.py
-pytest                          # 43 tests
+pytest
 python fetch_market_data.py     # optional: real prices + policy events for the Market tab (needs internet)
 ```
 
@@ -127,9 +129,10 @@ python evaluate_semantic.py                                      # writes data/p
 ## Structure
 
 ```
-app.py                  Streamlit UI (six tabs)
+app.py                  Streamlit UI (seven tabs)
 ui.py                   styling, plain-English explainers, takeaway text
 analysis/               Pure functions, tested independently of the UI
+  scorecard.py          one-firm summary across the other tabs
   political_money.py    sector/year totals, clusters, concentration, member linking
   market.py             event study, placebo, window comparison
   rule_study.py         cross-rule study with permutation test

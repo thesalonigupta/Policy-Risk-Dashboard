@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import ui
-from analysis import ai_policy, enforcement, fairness, mitigation, federal_register as fr, filings, market, political_money as pm, rule_study, semantic, themes
+from analysis import ai_policy, enforcement, fairness, mitigation, federal_register as fr, filings, market, political_money as pm, rule_study, scorecard, semantic, themes
 
 ROOT = Path(__file__).parent
 REAL, DEMO, PUBLIC = ROOT / "data" / "real", ROOT / "data" / "demo", ROOT / "data" / "public"
@@ -249,9 +249,99 @@ if all_real:
 else:
     st.caption("Parts of this dashboard are running on synthetic demo data, so the summary row is hidden.")
 
-tab1, tab2, tab3, tab_ai, tab4, tab5 = st.tabs(
-    ["Political money", "Market reaction", "Filing risk language", "AI policy & themes", "Lending fairness", "Methods & limits"]
+tab_firm, tab1, tab2, tab3, tab_ai, tab4, tab5 = st.tabs(
+    ["Firm scorecard", "Political money", "Market reaction", "Filing risk language", "AI policy & themes", "Lending fairness",
+     "Methods & limits"]
 )
+
+# ------------------------------------------------------------------ Firm scorecard
+with tab_firm:
+    demo_banner(money_is_demo or fil_is_demo or px_is_demo)
+    ui.explain(
+        "Everything the dashboard knows about one firm, on one page.",
+        "Pick a firm. Each block summarizes a tab further along, where you can see the detail and sources.",
+        "There is no overall risk score, because any way of weighting dollars, word counts and stock returns would be arbitrary. "
+        "'Not covered' means the data is missing for that firm, not that the value is zero.",
+    )
+    lbf_path, live_path = REAL / "lobbying_by_firm.csv", PUBLIC / "lobbying_spend_live.csv"
+    firm_tk = st.radio("Firm", ["GS", "JPM", "BLK"], format_func=ui.NAMES.get, horizontal=True, key="sc_firm")
+    firm = ui.NAMES[firm_tk]
+
+    st.subheader("Political money")
+    if money_is_demo or not lbf_path.exists() or "employer_year" not in summ:
+        st.info("Not covered: firm-level donations and lobbying need the real data files.")
+    else:
+        gl = scorecard.giving_and_lobbying(firm, summ["employer_year"], pd.read_csv(lbf_path))
+        if gl["donations"] is None:
+            st.info("Not covered for this firm.")
+        else:
+            span = f"{gl['years'][0]}-{gl['years'][-1]}" if len(gl["years"]) > 1 else str(gl["years"][0])
+            c1, c2, c3 = st.columns(3)
+            c1.metric(f"Employee donations, {span}", ui.money(gl["donations"]))
+            c2.metric(f"Company lobbying, {span}", ui.money(gl["lobbying"]))
+            c3.metric("Lobbying per $1 of donations", f"${gl['ratio']:.2f}" if gl["ratio"] is not None else "n/a")
+            if live_path.exists():
+                live = pd.read_csv(live_path)
+                newer = live[(live["firm"] == firm) & (live["year"] > gl["years"][-1])].sort_values("year")
+                for r in newer.itertuples():
+                    st.caption(f"Lobbying reported for {r.year}: {ui.money(r.spend)} across {r.filings} filings.")
+    topics_file = PUBLIC / "lobbying_topics.csv"
+    if topics_file.exists():
+        tp_f = scorecard.lobbying_topics(firm, pd.read_csv(topics_file))
+        if not tp_f.empty:
+            st.markdown(f"**Lobbying topics, {int(tp_f['year'].iloc[0])}:** " + ", ".join(
+                f"{r.topic} ({r.share:.0%} of activities)" for r in tp_f.head(4).itertuples()))
+
+    st.subheader("Filing risk language")
+    fl = scorecard.filing_language(firm, scored)
+    if fl.empty:
+        st.info("Not covered for this firm.")
+    else:
+        for col, r in zip(st.columns(len(fl)), fl.itertuples()):
+            col.metric(f"{r.category}, FY{r.year}", f"{r.per_1k:.1f}",
+                       None if pd.isna(r.change) else f"{r.change:+.1f} vs. prior filing", delta_color="off")
+        st.caption("Mentions per 1,000 words in the 10-K risk factors. It measures how much a topic is discussed, not how risky the firm is.")
+
+    st.subheader("Enforcement actions")
+    enf_file = PUBLIC / "enforcement_events.csv"
+    if not enf_file.exists() or px_is_demo:
+        st.info("Not covered without the real data files.")
+    else:
+        enf_all = enforcement.load_events(enf_file)
+        es = scorecard.enforcement_summary(firm_tk, enf_all)
+        if not es["count"]:
+            st.info(f"No actions against {firm} are on this list. The list is hand-checked and not complete.")
+        else:
+            # same defaults as the Market tab: vs. XLF, 1 day before to 5 after
+            tbl_f, _ = enforcement_cached(prices_saved, enf_all, "XLF", 1, 5)
+            mine = tbl_f[tbl_f["ticker"] == firm_tk] if not tbl_f.empty else tbl_f
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Actions on the list", es["count"])
+            c2.metric("Total money", ui.money(es["amount"]) if es["amount"] < 1e9 else f"${es['amount'] / 1e9:.1f}B")
+            c3.metric("Average abnormal return", f"{mine['car'].mean():+.1%}" if len(mine) else "n/a")
+            st.dataframe(
+                enf_all[enf_all["ticker"] == firm_tk].assign(date=lambda d: d["date"].dt.strftime("%Y-%m-%d"))[["date", "agency", "event", "url"]]
+                .rename(columns={"date": "Date", "agency": "Agency", "event": "Action", "url": "Source"}),
+                hide_index=True, width="stretch", column_config={"Source": st.column_config.LinkColumn("Source", display_text="open")})
+            st.caption(f"The average uses the {len(mine)} action(s) with enough price history, against the financials fund (XLF), "
+                       "from 1 day before to 5 days after. A handful of events is too few to draw a conclusion.")
+
+    st.subheader("Stock reaction to landmark events")
+    if px_is_demo or firm_tk not in prices_saved.columns:
+        st.info("Not covered without the real data files.")
+    else:
+        rows = []
+        for ev in events_saved.itertuples():
+            try:
+                res = market.event_study(prices_saved, firm_tk, "XLF", ev.date)
+            except ValueError:
+                continue
+            rows.append({"Date": ev.date, "Event": ev.event, "Abnormal return": f"{res['car']:+.1%}", "t-stat": f"{res['t_stat']:.2f}"})
+        if rows:
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            st.caption("Return relative to the financials fund (XLF). Association around a date, not proof the event caused it.")
+        else:
+            st.info("Not enough price data around these events.")
 
 # ------------------------------------------------------------------ Tab 1
 with tab1:
