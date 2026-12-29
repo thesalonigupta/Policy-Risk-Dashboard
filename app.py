@@ -483,6 +483,19 @@ with tab_firm:
                        "[Large Bank Capital Requirements]({}) report. In February 2026 the Board froze stress capital buffers "
                        "until 2027, so the 2026 buffer repeats 2025.".format(last["url"]))
 
+    letters_file = PUBLIC / "comment_letters.csv"
+    if letters_file.exists():
+        st.subheader("Comment letters on proposed rules")
+        letters = pd.read_csv(letters_file).query("firm == @firm").sort_values("date", ascending=False)
+        if letters.empty:
+            st.info(f"No letters with {firm} in the title were found on Regulations.gov.")
+        else:
+            st.dataframe(letters[["date", "agency", "title", "url"]].rename(columns={
+                "date": "Posted", "agency": "Agency", "title": "Letter", "url": "Source"}), hide_index=True, width="stretch",
+                column_config={"Source": st.column_config.LinkColumn("Source", display_text="open")})
+        st.caption("Only letters on Regulations.gov whose title names the firm. Letters filed on an agency's own site, "
+                   "including the SEC's, or through a trade group are not here.")
+
     st.subheader("Stock reaction to landmark events")
     if px_is_demo or firm_tk not in prices_saved.columns:
         st.info("Not covered without the real data files.")
