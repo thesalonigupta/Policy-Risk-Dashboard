@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import ui
-from analysis import ai_policy, enforcement, fairness, mitigation, federal_register as fr, filings, lda, market, political_money as pm, rule_study, scorecard, semantic, themes
+from analysis import ai_policy, complaints, enforcement, fairness, mitigation, federal_register as fr, filings, lda, market, political_money as pm, rule_study, scorecard, semantic, themes
 
 ROOT = Path(__file__).parent
 REAL, DEMO, PUBLIC = ROOT / "data" / "real", ROOT / "data" / "demo", ROOT / "data" / "public"
@@ -418,6 +418,40 @@ with tab_firm:
                 hide_index=True, width="stretch", column_config={"Source": st.column_config.LinkColumn("Source", display_text="open")})
             st.caption(f"The average uses the {len(mine)} action(s) with enough price history, against the financials fund (XLF), "
                        "from 1 day before to 5 days after. A handful of events is too few to draw a conclusion.")
+
+    comp_file = PUBLIC / "complaints.csv"
+    if comp_file.exists():
+        st.subheader("Consumer complaints")
+        comp = pd.read_csv(comp_file).query("firm == @firm")
+        yearly = comp[comp["dimension"] == "total"].sort_values("year")
+        done = yearly[(yearly["year"] < pd.Timestamp.today().year) & (yearly["complaints"] > 0)]
+        if done.empty:
+            st.info(f"Not covered: the CFPB database has no entry for {firm}, which does not sell the consumer products it tracks.")
+        else:
+            yr = int(done["year"].iloc[-1])
+            now = comp[comp["year"] == yr]
+            prior = done.loc[done["year"] == yr - 1, "complaints"]
+            relief = complaints.relief_share(now)
+            timely = now[now["dimension"] == "timely"]
+            c1, c2, c3 = st.columns(3)
+            c1.metric(f"Complaints, {yr}", f"{int(done['complaints'].iloc[-1]):,}",
+                      f"{done['complaints'].iloc[-1] / prior.iloc[0] - 1:+.0%} vs. {yr - 1}" if len(prior) else None,
+                      delta_color="off")
+            c2.metric("Closed with relief", f"{relief:.0%}" if relief is not None else "n/a")
+            c3.metric("Answered on time", f"{timely.loc[timely['category'] == 'Yes', 'complaints'].sum() / timely['complaints'].sum():.0%}"
+                      if timely["complaints"].sum() else "n/a")
+            fig_c = px.bar(done, x="year", y="complaints", title="Complaints received, complete years", labels={"complaints": "", "year": ""})
+            fig_c.update_traces(marker_color=ui.NAVY, hovertemplate="%{x}: %{y:,} complaints<extra></extra>")
+            fig_c.update_xaxes(dtick=1, tickformat="d")
+            fig_c.update_layout(height=300)
+            st.plotly_chart(fig_c, width="stretch")
+            for col, dim, title in zip(st.columns(2), ["product", "issue"], ["Top products", "Top issues"]):
+                top = now[now["dimension"] == dim].nlargest(5, "complaints")
+                col.markdown(f"**{title}, {yr}**")
+                col.dataframe(top[["category", "complaints"]].rename(columns={"category": title[4:-1].title(), "complaints": "Complaints"}),
+                              hide_index=True, width="stretch")
+            st.caption("From the CFPB Consumer Complaint Database. Complaints are consumers' reports, not findings, and are not "
+                       "adjusted for firm size, so do not rank firms by the raw count.")
 
     st.subheader("Stock reaction to landmark events")
     if px_is_demo or firm_tk not in prices_saved.columns:

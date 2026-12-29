@@ -1,0 +1,909 @@
+firm,year,dimension,category,complaints
+Goldman Sachs,2021,total,All,879
+Goldman Sachs,2021,product,Credit card or prepaid card,431
+Goldman Sachs,2021,product,Checking or savings account,161
+Goldman Sachs,2021,product,"Credit reporting, credit repair services, or other personal consumer reports",150
+Goldman Sachs,2021,product,Debt collection,60
+Goldman Sachs,2021,product,"Money transfer, virtual currency, or money service",40
+Goldman Sachs,2021,product,"Payday loan, title loan, or personal loan",32
+Goldman Sachs,2021,product,Mortgage,3
+Goldman Sachs,2021,product,Vehicle loan or lease,2
+Goldman Sachs,2021,issue,Problem with a purchase shown on your statement,185
+Goldman Sachs,2021,issue,Incorrect information on your report,109
+Goldman Sachs,2021,issue,Managing an account,106
+Goldman Sachs,2021,issue,Getting a credit card,70
+Goldman Sachs,2021,issue,Attempts to collect debt not owed,54
+Goldman Sachs,2021,issue,"Other features, terms, or problems",47
+Goldman Sachs,2021,issue,Problem when making payments,35
+Goldman Sachs,2021,issue,Trouble using your card,34
+Goldman Sachs,2021,issue,Closing an account,28
+Goldman Sachs,2021,issue,Improper use of your report,26
+Goldman Sachs,2021,issue,Problem with a credit reporting company's investigation into an existing problem,26
+Goldman Sachs,2021,issue,Opening an account,22
+Goldman Sachs,2021,issue,"Advertising and marketing, including promotional offers",19
+Goldman Sachs,2021,issue,Fees or interest,15
+Goldman Sachs,2021,issue,Unauthorized transactions or other transaction problem,12
+Goldman Sachs,2021,issue,Closing your account,11
+Goldman Sachs,2021,issue,Getting a line of credit,10
+Goldman Sachs,2021,issue,"Managing, opening, or closing your mobile wallet account",9
+Goldman Sachs,2021,issue,Fraud or scam,7
+Goldman Sachs,2021,issue,Other transaction problem,5
+Goldman Sachs,2021,issue,Charged fees or interest you didn't expect,4
+Goldman Sachs,2021,issue,Problem with a lender or other company charging your account,4
+Goldman Sachs,2021,issue,Credit monitoring or identity theft protection services,3
+Goldman Sachs,2021,issue,False statements or representation,3
+Goldman Sachs,2021,issue,Problem with a company's investigation into an existing issue,3
+Goldman Sachs,2021,issue,Problem with the payoff process at the end of the loan,3
+Goldman Sachs,2021,issue,Struggling to pay your bill,3
+Goldman Sachs,2021,issue,Trouble during payment process,3
+Goldman Sachs,2021,issue,Confusing or missing disclosures,2
+Goldman Sachs,2021,issue,Identity theft protection or other monitoring services,2
+Goldman Sachs,2021,issue,Money was not available when promised,2
+Goldman Sachs,2021,issue,Struggling to pay your loan,2
+Goldman Sachs,2021,issue,Unable to get your credit report or credit score,2
+Goldman Sachs,2021,issue,Unexpected or other fees,2
+Goldman Sachs,2021,issue,Communication tactics,1
+Goldman Sachs,2021,issue,Confusing or misleading advertising or marketing,1
+Goldman Sachs,2021,issue,Getting the loan,1
+Goldman Sachs,2021,issue,Managing the loan or lease,1
+Goldman Sachs,2021,issue,Other service problem,1
+Goldman Sachs,2021,issue,Problem caused by your funds being low,1
+Goldman Sachs,2021,issue,Problem getting a card or closing an account,1
+Goldman Sachs,2021,issue,Problem with fraud alerts or security freezes,1
+Goldman Sachs,2021,issue,Took or threatened to take negative or legal action,1
+Goldman Sachs,2021,issue,Trouble using the card,1
+Goldman Sachs,2021,issue,Written notification about debt,1
+Goldman Sachs,2021,response,Closed with explanation,826
+Goldman Sachs,2021,response,Closed with monetary relief,43
+Goldman Sachs,2021,response,Closed with non-monetary relief,10
+Goldman Sachs,2021,timely,Yes,879
+Goldman Sachs,2022,total,All,1872
+Goldman Sachs,2022,product,Credit card or prepaid card,1087
+Goldman Sachs,2022,product,"Credit reporting, credit repair services, or other personal consumer reports",351
+Goldman Sachs,2022,product,Checking or savings account,246
+Goldman Sachs,2022,product,Debt collection,70
+Goldman Sachs,2022,product,"Money transfer, virtual currency, or money service",59
+Goldman Sachs,2022,product,"Payday loan, title loan, or personal loan",53
+Goldman Sachs,2022,product,Mortgage,5
+Goldman Sachs,2022,product,Vehicle loan or lease,1
+Goldman Sachs,2022,issue,Problem with a purchase shown on your statement,331
+Goldman Sachs,2022,issue,Incorrect information on your report,190
+Goldman Sachs,2022,issue,Getting a credit card,178
+Goldman Sachs,2022,issue,Managing an account,161
+Goldman Sachs,2022,issue,Problem when making payments,138
+Goldman Sachs,2022,issue,Improper use of your report,128
+Goldman Sachs,2022,issue,"Other features, terms, or problems",125
+Goldman Sachs,2022,issue,Fees or interest,101
+Goldman Sachs,2022,issue,Trouble using your card,83
+Goldman Sachs,2022,issue,Problem with a credit reporting company's investigation into an existing problem,57
+Goldman Sachs,2022,issue,Closing an account,53
+Goldman Sachs,2022,issue,Closing your account,53
+Goldman Sachs,2022,issue,Attempts to collect debt not owed,36
+Goldman Sachs,2022,issue,"Advertising and marketing, including promotional offers",33
+Goldman Sachs,2022,issue,Opening an account,20
+Goldman Sachs,2022,issue,"Managing, opening, or closing your mobile wallet account",13
+Goldman Sachs,2022,issue,Fraud or scam,12
+Goldman Sachs,2022,issue,Took or threatened to take negative or legal action,12
+Goldman Sachs,2022,issue,Problem with a lender or other company charging your account,10
+Goldman Sachs,2022,issue,Unauthorized transactions or other transaction problem,10
+Goldman Sachs,2022,issue,Written notification about debt,10
+Goldman Sachs,2022,issue,Credit monitoring or identity theft protection services,9
+Goldman Sachs,2022,issue,Charged fees or interest you didn't expect,8
+Goldman Sachs,2022,issue,Communication tactics,8
+Goldman Sachs,2022,issue,Getting a line of credit,8
+Goldman Sachs,2022,issue,Problem with additional add-on products or services,8
+Goldman Sachs,2022,issue,Struggling to pay your bill,8
+Goldman Sachs,2022,issue,Getting the loan,7
+Goldman Sachs,2022,issue,Other transaction problem,7
+Goldman Sachs,2022,issue,Money was not available when promised,6
+Goldman Sachs,2022,issue,Unexpected or other fees,6
+Goldman Sachs,2022,issue,Trouble using the card,5
+Goldman Sachs,2022,issue,False statements or representation,4
+Goldman Sachs,2022,issue,Problem with customer service,4
+Goldman Sachs,2022,issue,Problem with fraud alerts or security freezes,3
+Goldman Sachs,2022,issue,Struggling to pay your loan,3
+Goldman Sachs,2022,issue,Closing on a mortgage,2
+Goldman Sachs,2022,issue,Confusing or misleading advertising or marketing,2
+Goldman Sachs,2022,issue,Identity theft protection or other monitoring services,2
+Goldman Sachs,2022,issue,Other service problem,2
+Goldman Sachs,2022,issue,Problem adding money,2
+Goldman Sachs,2022,issue,Problem with the payoff process at the end of the loan,2
+Goldman Sachs,2022,issue,Trouble during payment process,2
+Goldman Sachs,2022,issue,Confusing or missing disclosures,1
+Goldman Sachs,2022,issue,Lost or stolen money order,1
+Goldman Sachs,2022,issue,Problem caused by your funds being low,1
+Goldman Sachs,2022,issue,Problem with a company's investigation into an existing issue,1
+Goldman Sachs,2022,issue,Problem with cash advance,1
+Goldman Sachs,2022,issue,Problems at the end of the loan or lease,1
+Goldman Sachs,2022,issue,Received a loan you didn't apply for,1
+Goldman Sachs,2022,issue,Struggling to pay mortgage,1
+Goldman Sachs,2022,issue,Unable to get your credit report or credit score,1
+Goldman Sachs,2022,issue,Wrong amount charged or received,1
+Goldman Sachs,2022,response,Closed with explanation,1354
+Goldman Sachs,2022,response,Closed with non-monetary relief,293
+Goldman Sachs,2022,response,Closed with monetary relief,225
+Goldman Sachs,2022,timely,Yes,1864
+Goldman Sachs,2022,timely,No,8
+Goldman Sachs,2023,total,All,2954
+Goldman Sachs,2023,product,Credit card or prepaid card,852
+Goldman Sachs,2023,product,Credit card,579
+Goldman Sachs,2023,product,Checking or savings account,575
+Goldman Sachs,2023,product,"Credit reporting, credit repair services, or other personal consumer reports",396
+Goldman Sachs,2023,product,Credit reporting or other personal consumer reports,282
+Goldman Sachs,2023,product,Debt collection,108
+Goldman Sachs,2023,product,"Money transfer, virtual currency, or money service",60
+Goldman Sachs,2023,product,"Payday loan, title loan, or personal loan",49
+Goldman Sachs,2023,product,"Payday loan, title loan, personal loan, or advance loan",47
+Goldman Sachs,2023,product,Debt or credit management,2
+Goldman Sachs,2023,product,Mortgage,2
+Goldman Sachs,2023,product,Prepaid card,1
+Goldman Sachs,2023,product,Vehicle loan or lease,1
+Goldman Sachs,2023,issue,Problem with a purchase shown on your statement,503
+Goldman Sachs,2023,issue,Managing an account,397
+Goldman Sachs,2023,issue,Incorrect information on your report,367
+Goldman Sachs,2023,issue,Improper use of your report,243
+Goldman Sachs,2023,issue,Getting a credit card,201
+Goldman Sachs,2023,issue,"Other features, terms, or problems",163
+Goldman Sachs,2023,issue,Problem when making payments,142
+Goldman Sachs,2023,issue,Trouble using your card,141
+Goldman Sachs,2023,issue,Closing an account,135
+Goldman Sachs,2023,issue,Closing your account,93
+Goldman Sachs,2023,issue,Fees or interest,91
+Goldman Sachs,2023,issue,Problem with a credit reporting company's investigation into an existing problem,68
+Goldman Sachs,2023,issue,Attempts to collect debt not owed,64
+Goldman Sachs,2023,issue,Problem with a company's investigation into an existing problem,57
+Goldman Sachs,2023,issue,"Advertising and marketing, including promotional offers",35
+Goldman Sachs,2023,issue,Opening an account,30
+Goldman Sachs,2023,issue,Charged fees or interest you didn't expect,17
+Goldman Sachs,2023,issue,Money was not available when promised,16
+Goldman Sachs,2023,issue,Struggling to pay your bill,16
+Goldman Sachs,2023,issue,Written notification about debt,16
+Goldman Sachs,2023,issue,Problem with additional add-on products or services,15
+Goldman Sachs,2023,issue,Other transaction problem,12
+Goldman Sachs,2023,issue,Fraud or scam,11
+Goldman Sachs,2023,issue,Problem with the payoff process at the end of the loan,11
+Goldman Sachs,2023,issue,False statements or representation,10
+Goldman Sachs,2023,issue,Took or threatened to take negative or legal action,10
+Goldman Sachs,2023,issue,Credit monitoring or identity theft protection services,9
+Goldman Sachs,2023,issue,Getting the loan,9
+Goldman Sachs,2023,issue,"Managing, opening, or closing your mobile wallet account",7
+Goldman Sachs,2023,issue,Problem with a lender or other company charging your account,7
+Goldman Sachs,2023,issue,Problem with fraud alerts or security freezes,6
+Goldman Sachs,2023,issue,Unauthorized transactions or other transaction problem,6
+Goldman Sachs,2023,issue,Communication tactics,5
+Goldman Sachs,2023,issue,Problem with a company's investigation into an existing issue,4
+Goldman Sachs,2023,issue,Unable to get your credit report or credit score,4
+Goldman Sachs,2023,issue,Getting a line of credit,3
+Goldman Sachs,2023,issue,Other service problem,3
+Goldman Sachs,2023,issue,Struggling to pay your loan,3
+Goldman Sachs,2023,issue,Threatened to contact someone or share information improperly,3
+Goldman Sachs,2023,issue,Trouble accessing funds in your mobile or digital wallet,3
+Goldman Sachs,2023,issue,Trouble using the card,3
+Goldman Sachs,2023,issue,Confusing or misleading advertising or marketing,2
+Goldman Sachs,2023,issue,Problem with customer service,2
+Goldman Sachs,2023,issue,Charged upfront or unexpected fees,1
+Goldman Sachs,2023,issue,Didn't provide services promised,1
+Goldman Sachs,2023,issue,Getting a loan or lease,1
+Goldman Sachs,2023,issue,Lost or stolen money order,1
+Goldman Sachs,2023,issue,"Overdraft, savings, or rewards features",1
+Goldman Sachs,2023,issue,Problem caused by your funds being low,1
+Goldman Sachs,2023,issue,Problem with cash advance,1
+Goldman Sachs,2023,issue,Received a loan you didn't apply for,1
+Goldman Sachs,2023,issue,Struggling to pay mortgage,1
+Goldman Sachs,2023,issue,Unexpected or other fees,1
+Goldman Sachs,2023,issue,Wrong amount charged or received,1
+Goldman Sachs,2023,response,Closed with explanation,2133
+Goldman Sachs,2023,response,Closed with non-monetary relief,484
+Goldman Sachs,2023,response,Closed with monetary relief,337
+Goldman Sachs,2023,timely,Yes,2945
+Goldman Sachs,2023,timely,No,9
+Goldman Sachs,2024,total,All,4520
+Goldman Sachs,2024,product,Credit card,2045
+Goldman Sachs,2024,product,Credit reporting or other personal consumer reports,1118
+Goldman Sachs,2024,product,Checking or savings account,1031
+Goldman Sachs,2024,product,Debt collection,237
+Goldman Sachs,2024,product,"Money transfer, virtual currency, or money service",60
+Goldman Sachs,2024,product,"Payday loan, title loan, personal loan, or advance loan",23
+Goldman Sachs,2024,product,Prepaid card,5
+Goldman Sachs,2024,product,Debt or credit management,1
+Goldman Sachs,2024,issue,Problem with a purchase shown on your statement,993
+Goldman Sachs,2024,issue,Managing an account,675
+Goldman Sachs,2024,issue,Incorrect information on your report,558
+Goldman Sachs,2024,issue,Improper use of your report,363
+Goldman Sachs,2024,issue,Problem with a company's investigation into an existing problem,297
+Goldman Sachs,2024,issue,Closing an account,243
+Goldman Sachs,2024,issue,Getting a credit card,190
+Goldman Sachs,2024,issue,"Other features, terms, or problems",182
+Goldman Sachs,2024,issue,Problem when making payments,138
+Goldman Sachs,2024,issue,Trouble using your card,119
+Goldman Sachs,2024,issue,Attempts to collect debt not owed,117
+Goldman Sachs,2024,issue,Fees or interest,116
+Goldman Sachs,2024,issue,Closing your account,94
+Goldman Sachs,2024,issue,Opening an account,87
+Goldman Sachs,2024,issue,"Advertising and marketing, including promotional offers",73
+Goldman Sachs,2024,issue,Written notification about debt,51
+Goldman Sachs,2024,issue,False statements or representation,26
+Goldman Sachs,2024,issue,Took or threatened to take negative or legal action,24
+Goldman Sachs,2024,issue,Problem with a lender or other company charging your account,21
+Goldman Sachs,2024,issue,Struggling to pay your bill,20
+Goldman Sachs,2024,issue,Other transaction problem,18
+Goldman Sachs,2024,issue,Money was not available when promised,16
+Goldman Sachs,2024,issue,Credit monitoring or identity theft protection services,15
+Goldman Sachs,2024,issue,Communication tactics,11
+Goldman Sachs,2024,issue,Problem with fraud alerts or security freezes,9
+Goldman Sachs,2024,issue,Electronic communications,7
+Goldman Sachs,2024,issue,Unauthorized transactions or other transaction problem,6
+Goldman Sachs,2024,issue,Problem with additional add-on products or services,5
+Goldman Sachs,2024,issue,Trouble accessing funds in your mobile or digital wallet,5
+Goldman Sachs,2024,issue,Unable to get your credit report or credit score,5
+Goldman Sachs,2024,issue,Charged fees or interest you didn't expect,4
+Goldman Sachs,2024,issue,Fraud or scam,4
+Goldman Sachs,2024,issue,Problem with a purchase or transfer,4
+Goldman Sachs,2024,issue,Confusing or missing disclosures,3
+Goldman Sachs,2024,issue,Unexpected or other fees,3
+Goldman Sachs,2024,issue,Getting a line of credit,2
+Goldman Sachs,2024,issue,Other service problem,2
+Goldman Sachs,2024,issue,Problem with a company's investigation into an existing issue,2
+Goldman Sachs,2024,issue,Problem with the payoff process at the end of the loan,2
+Goldman Sachs,2024,issue,Struggling to pay your loan,2
+Goldman Sachs,2024,issue,Confusing or misleading advertising or marketing,1
+Goldman Sachs,2024,issue,Identity theft protection or other monitoring services,1
+Goldman Sachs,2024,issue,"Managing, opening, or closing your mobile wallet account",1
+Goldman Sachs,2024,issue,"Overdraft, savings, or rewards features",1
+Goldman Sachs,2024,issue,Problem adding money,1
+Goldman Sachs,2024,issue,Problem getting a card or closing an account,1
+Goldman Sachs,2024,issue,Threatened to contact someone or share information improperly,1
+Goldman Sachs,2024,issue,Wrong amount charged or received,1
+Goldman Sachs,2024,response,Closed with explanation,3169
+Goldman Sachs,2024,response,Closed with monetary relief,678
+Goldman Sachs,2024,response,Closed with non-monetary relief,673
+Goldman Sachs,2024,timely,Yes,4509
+Goldman Sachs,2024,timely,No,11
+Goldman Sachs,2025,total,All,5430
+Goldman Sachs,2025,product,Credit card,2357
+Goldman Sachs,2025,product,Credit reporting or other personal consumer reports,1697
+Goldman Sachs,2025,product,Debt collection,744
+Goldman Sachs,2025,product,Checking or savings account,564
+Goldman Sachs,2025,product,"Money transfer, virtual currency, or money service",55
+Goldman Sachs,2025,product,Debt or credit management,5
+Goldman Sachs,2025,product,"Payday loan, title loan, personal loan, or advance loan",4
+Goldman Sachs,2025,product,Prepaid card,3
+Goldman Sachs,2025,product,Mortgage,1
+Goldman Sachs,2025,issue,Problem with a purchase shown on your statement,1219
+Goldman Sachs,2025,issue,Incorrect information on your report,1142
+Goldman Sachs,2025,issue,Problem with a company's investigation into an existing problem,405
+Goldman Sachs,2025,issue,Improper use of your report,333
+Goldman Sachs,2025,issue,Managing an account,331
+Goldman Sachs,2025,issue,Took or threatened to take negative or legal action,309
+Goldman Sachs,2025,issue,Attempts to collect debt not owed,263
+Goldman Sachs,2025,issue,Getting a credit card,176
+Goldman Sachs,2025,issue,"Other features, terms, or problems",168
+Goldman Sachs,2025,issue,Closing your account,163
+Goldman Sachs,2025,issue,Closing an account,149
+Goldman Sachs,2025,issue,Fees or interest,113
+Goldman Sachs,2025,issue,Problem when making payments,113
+Goldman Sachs,2025,issue,Trouble using your card,94
+Goldman Sachs,2025,issue,False statements or representation,82
+Goldman Sachs,2025,issue,Written notification about debt,64
+Goldman Sachs,2025,issue,Opening an account,62
+Goldman Sachs,2025,issue,"Advertising and marketing, including promotional offers",56
+Goldman Sachs,2025,issue,Struggling to pay your bill,45
+Goldman Sachs,2025,issue,Communication tactics,18
+Goldman Sachs,2025,issue,Problem with a lender or other company charging your account,16
+Goldman Sachs,2025,issue,Other transaction problem,13
+Goldman Sachs,2025,issue,Credit monitoring or identity theft protection services,12
+Goldman Sachs,2025,issue,Fraud or scam,10
+Goldman Sachs,2025,issue,Problem with fraud alerts or security freezes,10
+Goldman Sachs,2025,issue,Unable to get your credit report or credit score,8
+Goldman Sachs,2025,issue,Unauthorized transactions or other transaction problem,8
+Goldman Sachs,2025,issue,Trouble accessing funds in your mobile or digital wallet,5
+Goldman Sachs,2025,issue,Electronic communications,4
+Goldman Sachs,2025,issue,"Managing, opening, or closing your mobile wallet account",4
+Goldman Sachs,2025,issue,Money was not available when promised,4
+Goldman Sachs,2025,issue,Threatened to contact someone or share information improperly,4
+Goldman Sachs,2025,issue,Confusing or missing disclosures,3
+Goldman Sachs,2025,issue,Problem adding money,3
+Goldman Sachs,2025,issue,Problem with a company's investigation into an existing issue,3
+Goldman Sachs,2025,issue,Problem with customer service,3
+Goldman Sachs,2025,issue,Unexpected or other fees,3
+Goldman Sachs,2025,issue,Identity theft protection or other monitoring services,2
+Goldman Sachs,2025,issue,Trouble using the card,2
+Goldman Sachs,2025,issue,Charged fees or interest you didn't expect,1
+Goldman Sachs,2025,issue,Didn't provide services promised,1
+Goldman Sachs,2025,issue,Getting a line of credit,1
+Goldman Sachs,2025,issue,Other service problem,1
+Goldman Sachs,2025,issue,Problem caused by your funds being low,1
+Goldman Sachs,2025,issue,Problem with a purchase or transfer,1
+Goldman Sachs,2025,issue,Unauthorized withdrawals or charges,1
+Goldman Sachs,2025,issue,Wrong amount charged or received,1
+Goldman Sachs,2025,response,Closed with explanation,3365
+Goldman Sachs,2025,response,Closed with non-monetary relief,1406
+Goldman Sachs,2025,response,Closed with monetary relief,659
+Goldman Sachs,2025,timely,Yes,5429
+Goldman Sachs,2025,timely,No,1
+Goldman Sachs,2026,total,All,6493
+Goldman Sachs,2026,product,Credit card,3485
+Goldman Sachs,2026,product,Credit reporting or other personal consumer reports,1327
+Goldman Sachs,2026,product,Checking or savings account,826
+Goldman Sachs,2026,product,Debt collection,762
+Goldman Sachs,2026,product,"Money transfer, virtual currency, or money service",59
+Goldman Sachs,2026,product,Mortgage,13
+Goldman Sachs,2026,product,"Payday loan, title loan, personal loan, or advance loan",12
+Goldman Sachs,2026,product,Prepaid card,5
+Goldman Sachs,2026,product,Debt or credit management,4
+Goldman Sachs,2026,issue,Problem with a purchase shown on your statement,2331
+Goldman Sachs,2026,issue,Incorrect information on your report,996
+Goldman Sachs,2026,issue,Managing an account,505
+Goldman Sachs,2026,issue,Problem with a company's investigation into an existing problem,416
+Goldman Sachs,2026,issue,Took or threatened to take negative or legal action,358
+Goldman Sachs,2026,issue,Attempts to collect debt not owed,269
+Goldman Sachs,2026,issue,"Other features, terms, or problems",164
+Goldman Sachs,2026,issue,Getting a credit card,157
+Goldman Sachs,2026,issue,Closing an account,156
+Goldman Sachs,2026,issue,Opening an account,152
+Goldman Sachs,2026,issue,Improper use of your report,137
+Goldman Sachs,2026,issue,Closing your account,127
+Goldman Sachs,2026,issue,Problem when making payments,121
+Goldman Sachs,2026,issue,Trouble using your card,114
+Goldman Sachs,2026,issue,Fees or interest,87
+Goldman Sachs,2026,issue,Struggling to pay your bill,79
+Goldman Sachs,2026,issue,Written notification about debt,61
+Goldman Sachs,2026,issue,"Advertising and marketing, including promotional offers",50
+Goldman Sachs,2026,issue,False statements or representation,40
+Goldman Sachs,2026,issue,Credit monitoring or identity theft protection services,21
+Goldman Sachs,2026,issue,Other transaction problem,18
+Goldman Sachs,2026,issue,Communication tactics,17
+Goldman Sachs,2026,issue,Money was not available when promised,15
+Goldman Sachs,2026,issue,Problem with a lender or other company charging your account,9
+Goldman Sachs,2026,issue,Threatened to contact someone or share information improperly,9
+Goldman Sachs,2026,issue,Electronic communications,8
+Goldman Sachs,2026,issue,Trouble during payment process,8
+Goldman Sachs,2026,issue,Unauthorized transactions or other transaction problem,8
+Goldman Sachs,2026,issue,Fraud or scam,6
+Goldman Sachs,2026,issue,Problem with fraud alerts or security freezes,6
+Goldman Sachs,2026,issue,Trouble accessing funds in your mobile or digital wallet,5
+Goldman Sachs,2026,issue,Problem with a company's investigation into an existing issue,4
+Goldman Sachs,2026,issue,Struggling to pay mortgage,4
+Goldman Sachs,2026,issue,Unable to get your credit report or credit score,4
+Goldman Sachs,2026,issue,Charged fees or interest you didn't expect,3
+Goldman Sachs,2026,issue,Confusing or missing disclosures,3
+Goldman Sachs,2026,issue,Problem caused by your funds being low,3
+Goldman Sachs,2026,issue,Trouble using the card,3
+Goldman Sachs,2026,issue,Identity theft protection or other monitoring services,2
+Goldman Sachs,2026,issue,Problem adding money,2
+Goldman Sachs,2026,issue,Problem getting a card or closing an account,2
+Goldman Sachs,2026,issue,Problem with additional add-on products or services,2
+Goldman Sachs,2026,issue,Struggling to pay your loan,2
+Goldman Sachs,2026,issue,Unauthorized withdrawals or charges,2
+Goldman Sachs,2026,issue,Applying for a mortgage or refinancing an existing mortgage,1
+Goldman Sachs,2026,issue,Confusing or misleading advertising or marketing,1
+Goldman Sachs,2026,issue,Debanking,1
+Goldman Sachs,2026,issue,Getting the loan,1
+Goldman Sachs,2026,issue,"Managing, opening, or closing your mobile wallet account",1
+Goldman Sachs,2026,issue,Other service problem,1
+Goldman Sachs,2026,issue,Unexpected or other fees,1
+Goldman Sachs,2026,response,Closed with explanation,4684
+Goldman Sachs,2026,response,Closed with non-monetary relief,1038
+Goldman Sachs,2026,response,Closed with monetary relief,725
+Goldman Sachs,2026,response,In progress,46
+Goldman Sachs,2026,timely,Yes,6490
+Goldman Sachs,2026,timely,No,3
+JPMorgan Chase,2021,total,All,10759
+JPMorgan Chase,2021,product,Checking or savings account,3558
+JPMorgan Chase,2021,product,Credit card or prepaid card,2881
+JPMorgan Chase,2021,product,"Credit reporting, credit repair services, or other personal consumer reports",1799
+JPMorgan Chase,2021,product,"Money transfer, virtual currency, or money service",845
+JPMorgan Chase,2021,product,Mortgage,719
+JPMorgan Chase,2021,product,Debt collection,631
+JPMorgan Chase,2021,product,Vehicle loan or lease,270
+JPMorgan Chase,2021,product,"Payday loan, title loan, or personal loan",52
+JPMorgan Chase,2021,product,Student loan,4
+JPMorgan Chase,2021,issue,Managing an account,2223
+JPMorgan Chase,2021,issue,Problem with a purchase shown on your statement,1225
+JPMorgan Chase,2021,issue,Incorrect information on your report,1027
+JPMorgan Chase,2021,issue,Closing an account,548
+JPMorgan Chase,2021,issue,Problem with a credit reporting company's investigation into an existing problem,521
+JPMorgan Chase,2021,issue,Fraud or scam,499
+JPMorgan Chase,2021,issue,Attempts to collect debt not owed,418
+JPMorgan Chase,2021,issue,Problem with a lender or other company charging your account,401
+JPMorgan Chase,2021,issue,"Other features, terms, or problems",396
+JPMorgan Chase,2021,issue,Improper use of your report,387
+JPMorgan Chase,2021,issue,Getting a credit card,331
+JPMorgan Chase,2021,issue,Opening an account,279
+JPMorgan Chase,2021,issue,Trouble during payment process,245
+JPMorgan Chase,2021,issue,Applying for a mortgage or refinancing an existing mortgage,209
+JPMorgan Chase,2021,issue,Closing your account,193
+JPMorgan Chase,2021,issue,Fees or interest,181
+JPMorgan Chase,2021,issue,Other transaction problem,154
+JPMorgan Chase,2021,issue,"Advertising and marketing, including promotional offers",145
+JPMorgan Chase,2021,issue,Problem when making payments,139
+JPMorgan Chase,2021,issue,Struggling to pay mortgage,118
+JPMorgan Chase,2021,issue,Closing on a mortgage,117
+JPMorgan Chase,2021,issue,Problem caused by your funds being low,102
+JPMorgan Chase,2021,issue,Written notification about debt,98
+JPMorgan Chase,2021,issue,Managing the loan or lease,93
+JPMorgan Chase,2021,issue,Trouble using your card,81
+JPMorgan Chase,2021,issue,Problems at the end of the loan or lease,77
+JPMorgan Chase,2021,issue,Money was not available when promised,65
+JPMorgan Chase,2021,issue,Unauthorized transactions or other transaction problem,50
+JPMorgan Chase,2021,issue,Struggling to pay your bill,40
+JPMorgan Chase,2021,issue,False statements or representation,36
+JPMorgan Chase,2021,issue,Took or threatened to take negative or legal action,36
+JPMorgan Chase,2021,issue,Getting a loan or lease,34
+JPMorgan Chase,2021,issue,Communication tactics,33
+JPMorgan Chase,2021,issue,Struggling to pay your loan,32
+JPMorgan Chase,2021,issue,Credit monitoring or identity theft protection services,30
+JPMorgan Chase,2021,issue,Problem with customer service,26
+JPMorgan Chase,2021,issue,Unexpected or other fees,19
+JPMorgan Chase,2021,issue,Confusing or missing disclosures,12
+JPMorgan Chase,2021,issue,Getting a line of credit,12
+JPMorgan Chase,2021,issue,Wrong amount charged or received,11
+JPMorgan Chase,2021,issue,Lost or stolen check,10
+JPMorgan Chase,2021,issue,Threatened to contact someone or share information improperly,10
+JPMorgan Chase,2021,issue,Unable to get your credit report or credit score,9
+JPMorgan Chase,2021,issue,Getting the loan,7
+JPMorgan Chase,2021,issue,Identity theft protection or other monitoring services,7
+JPMorgan Chase,2021,issue,Other service problem,7
+JPMorgan Chase,2021,issue,Problem with a company's investigation into an existing issue,7
+JPMorgan Chase,2021,issue,Problem with a purchase or transfer,7
+JPMorgan Chase,2021,issue,Problem with fraud alerts or security freezes,7
+JPMorgan Chase,2021,issue,Problem with the payoff process at the end of the loan,6
+JPMorgan Chase,2021,issue,Trouble using the card,6
+JPMorgan Chase,2021,issue,Problem getting a card or closing an account,5
+JPMorgan Chase,2021,issue,Can't contact lender or servicer,3
+JPMorgan Chase,2021,issue,Charged fees or interest you didn't expect,2
+JPMorgan Chase,2021,issue,Confusing or misleading advertising or marketing,2
+JPMorgan Chase,2021,issue,Credit limit changed,2
+JPMorgan Chase,2021,issue,Dealing with your lender or servicer,2
+JPMorgan Chase,2021,issue,Lost or stolen money order,2
+JPMorgan Chase,2021,issue,Problem adding money,2
+JPMorgan Chase,2021,issue,Problem with additional add-on products or services,2
+JPMorgan Chase,2021,issue,Problem with cash advance,2
+JPMorgan Chase,2021,issue,Vehicle was repossessed or sold the vehicle,2
+JPMorgan Chase,2021,issue,Can't stop withdrawals from your bank account,1
+JPMorgan Chase,2021,issue,Getting a loan,1
+JPMorgan Chase,2021,issue,"Managing, opening, or closing your mobile wallet account",1
+JPMorgan Chase,2021,issue,"Overdraft, savings, or rewards features",1
+JPMorgan Chase,2021,issue,Problem with credit report or credit score,1
+JPMorgan Chase,2021,issue,Received a loan you didn't apply for,1
+JPMorgan Chase,2021,issue,"Was approved for a loan, but didn't receive the money",1
+JPMorgan Chase,2021,response,Closed with explanation,8740
+JPMorgan Chase,2021,response,Closed with monetary relief,1245
+JPMorgan Chase,2021,response,Closed with non-monetary relief,774
+JPMorgan Chase,2021,timely,Yes,10759
+JPMorgan Chase,2022,total,All,12121
+JPMorgan Chase,2022,product,Checking or savings account,4466
+JPMorgan Chase,2022,product,Credit card or prepaid card,3143
+JPMorgan Chase,2022,product,"Credit reporting, credit repair services, or other personal consumer reports",1958
+JPMorgan Chase,2022,product,"Money transfer, virtual currency, or money service",1231
+JPMorgan Chase,2022,product,Mortgage,608
+JPMorgan Chase,2022,product,Debt collection,416
+JPMorgan Chase,2022,product,Vehicle loan or lease,251
+JPMorgan Chase,2022,product,"Payday loan, title loan, or personal loan",43
+JPMorgan Chase,2022,product,Student loan,5
+JPMorgan Chase,2022,issue,Managing an account,2928
+JPMorgan Chase,2022,issue,Problem with a purchase shown on your statement,1125
+JPMorgan Chase,2022,issue,Incorrect information on your report,926
+JPMorgan Chase,2022,issue,Improper use of your report,809
+JPMorgan Chase,2022,issue,Fraud or scam,778
+JPMorgan Chase,2022,issue,Closing an account,572
+JPMorgan Chase,2022,issue,Problem with a lender or other company charging your account,562
+JPMorgan Chase,2022,issue,"Other features, terms, or problems",542
+JPMorgan Chase,2022,issue,Getting a credit card,407
+JPMorgan Chase,2022,issue,Problem with a credit reporting company's investigation into an existing problem,346
+JPMorgan Chase,2022,issue,Trouble during payment process,277
+JPMorgan Chase,2022,issue,"Advertising and marketing, including promotional offers",250
+JPMorgan Chase,2022,issue,Opening an account,246
+JPMorgan Chase,2022,issue,Attempts to collect debt not owed,215
+JPMorgan Chase,2022,issue,Other transaction problem,213
+JPMorgan Chase,2022,issue,Fees or interest,189
+JPMorgan Chase,2022,issue,Closing your account,176
+JPMorgan Chase,2022,issue,Problem when making payments,161
+JPMorgan Chase,2022,issue,Problem caused by your funds being low,145
+JPMorgan Chase,2022,issue,Applying for a mortgage or refinancing an existing mortgage,116
+JPMorgan Chase,2022,issue,Struggling to pay mortgage,110
+JPMorgan Chase,2022,issue,Managing the loan or lease,82
+JPMorgan Chase,2022,issue,Closing on a mortgage,81
+JPMorgan Chase,2022,issue,Problems at the end of the loan or lease,80
+JPMorgan Chase,2022,issue,Money was not available when promised,76
+JPMorgan Chase,2022,issue,Trouble using your card,72
+JPMorgan Chase,2022,issue,Unauthorized transactions or other transaction problem,66
+JPMorgan Chase,2022,issue,Written notification about debt,59
+JPMorgan Chase,2022,issue,Took or threatened to take negative or legal action,51
+JPMorgan Chase,2022,issue,False statements or representation,44
+JPMorgan Chase,2022,issue,Communication tactics,40
+JPMorgan Chase,2022,issue,Getting a loan or lease,40
+JPMorgan Chase,2022,issue,Struggling to pay your bill,38
+JPMorgan Chase,2022,issue,Credit monitoring or identity theft protection services,35
+JPMorgan Chase,2022,issue,Problem with customer service,30
+JPMorgan Chase,2022,issue,Problem with fraud alerts or security freezes,26
+JPMorgan Chase,2022,issue,Struggling to pay your loan,24
+JPMorgan Chase,2022,issue,Unexpected or other fees,21
+JPMorgan Chase,2022,issue,Wrong amount charged or received,19
+JPMorgan Chase,2022,issue,Lost or stolen check,16
+JPMorgan Chase,2022,issue,Problem with a company's investigation into an existing issue,14
+JPMorgan Chase,2022,issue,Getting a line of credit,12
+JPMorgan Chase,2022,issue,Problem with a purchase or transfer,11
+JPMorgan Chase,2022,issue,Unable to get your credit report or credit score,10
+JPMorgan Chase,2022,issue,Confusing or missing disclosures,9
+JPMorgan Chase,2022,issue,Problem with the payoff process at the end of the loan,8
+JPMorgan Chase,2022,issue,Charged fees or interest you didn't expect,7
+JPMorgan Chase,2022,issue,Threatened to contact someone or share information improperly,7
+JPMorgan Chase,2022,issue,Lost or stolen money order,6
+JPMorgan Chase,2022,issue,Trouble using the card,6
+JPMorgan Chase,2022,issue,Confusing or misleading advertising or marketing,5
+JPMorgan Chase,2022,issue,Getting the loan,5
+JPMorgan Chase,2022,issue,Other service problem,5
+JPMorgan Chase,2022,issue,Identity theft protection or other monitoring services,4
+JPMorgan Chase,2022,issue,Getting a loan,3
+JPMorgan Chase,2022,issue,Incorrect exchange rate,3
+JPMorgan Chase,2022,issue,Problem getting a card or closing an account,3
+JPMorgan Chase,2022,issue,Advertising,2
+JPMorgan Chase,2022,issue,Dealing with your lender or servicer,2
+JPMorgan Chase,2022,issue,"Managing, opening, or closing your mobile wallet account",2
+JPMorgan Chase,2022,issue,Loan payment wasn't credited to your account,1
+JPMorgan Chase,2022,issue,Problem adding money,1
+JPMorgan Chase,2022,issue,Problem with cash advance,1
+JPMorgan Chase,2022,issue,Vehicle was repossessed or sold the vehicle,1
+JPMorgan Chase,2022,response,Closed with explanation,9678
+JPMorgan Chase,2022,response,Closed with monetary relief,1341
+JPMorgan Chase,2022,response,Closed with non-monetary relief,1102
+JPMorgan Chase,2022,timely,Yes,12121
+JPMorgan Chase,2023,total,All,15615
+JPMorgan Chase,2023,product,Checking or savings account,6135
+JPMorgan Chase,2023,product,Credit card or prepaid card,2485
+JPMorgan Chase,2023,product,Credit card,1956
+JPMorgan Chase,2023,product,"Credit reporting, credit repair services, or other personal consumer reports",1543
+JPMorgan Chase,2023,product,"Money transfer, virtual currency, or money service",1274
+JPMorgan Chase,2023,product,Credit reporting or other personal consumer reports,1164
+JPMorgan Chase,2023,product,Mortgage,410
+JPMorgan Chase,2023,product,Debt collection,356
+JPMorgan Chase,2023,product,Vehicle loan or lease,256
+JPMorgan Chase,2023,product,"Payday loan, title loan, or personal loan",16
+JPMorgan Chase,2023,product,"Payday loan, title loan, personal loan, or advance loan",8
+JPMorgan Chase,2023,product,Prepaid card,5
+JPMorgan Chase,2023,product,Student loan,4
+JPMorgan Chase,2023,product,Debt or credit management,3
+JPMorgan Chase,2023,issue,Managing an account,3732
+JPMorgan Chase,2023,issue,Problem with a purchase shown on your statement,1421
+JPMorgan Chase,2023,issue,Improper use of your report,1379
+JPMorgan Chase,2023,issue,Incorrect information on your report,1048
+JPMorgan Chase,2023,issue,Getting a credit card,935
+JPMorgan Chase,2023,issue,Closing an account,929
+JPMorgan Chase,2023,issue,Problem with a lender or other company charging your account,805
+JPMorgan Chase,2023,issue,"Other features, terms, or problems",733
+JPMorgan Chase,2023,issue,Fraud or scam,675
+JPMorgan Chase,2023,issue,Opening an account,399
+JPMorgan Chase,2023,issue,Other transaction problem,339
+JPMorgan Chase,2023,issue,Fees or interest,313
+JPMorgan Chase,2023,issue,"Advertising and marketing, including promotional offers",274
+JPMorgan Chase,2023,issue,Closing your account,256
+JPMorgan Chase,2023,issue,Problem caused by your funds being low,251
+JPMorgan Chase,2023,issue,Problem with a credit reporting company's investigation into an existing problem,235
+JPMorgan Chase,2023,issue,Trouble during payment process,223
+JPMorgan Chase,2023,issue,Problem with a company's investigation into an existing problem,181
+JPMorgan Chase,2023,issue,Attempts to collect debt not owed,177
+JPMorgan Chase,2023,issue,Problem when making payments,168
+JPMorgan Chase,2023,issue,Trouble using your card,99
+JPMorgan Chase,2023,issue,Managing the loan or lease,78
+JPMorgan Chase,2023,issue,Applying for a mortgage or refinancing an existing mortgage,77
+JPMorgan Chase,2023,issue,Money was not available when promised,65
+JPMorgan Chase,2023,issue,Written notification about debt,60
+JPMorgan Chase,2023,issue,Credit monitoring or identity theft protection services,59
+JPMorgan Chase,2023,issue,Unauthorized transactions or other transaction problem,59
+JPMorgan Chase,2023,issue,Getting a loan or lease,58
+JPMorgan Chase,2023,issue,Took or threatened to take negative or legal action,56
+JPMorgan Chase,2023,issue,Problems at the end of the loan or lease,53
+JPMorgan Chase,2023,issue,Struggling to pay mortgage,50
+JPMorgan Chase,2023,issue,Closing on a mortgage,44
+JPMorgan Chase,2023,issue,Problem with customer service,43
+JPMorgan Chase,2023,issue,False statements or representation,32
+JPMorgan Chase,2023,issue,Struggling to pay your loan,31
+JPMorgan Chase,2023,issue,Problem with fraud alerts or security freezes,30
+JPMorgan Chase,2023,issue,Struggling to pay your bill,29
+JPMorgan Chase,2023,issue,Confusing or missing disclosures,20
+JPMorgan Chase,2023,issue,Unexpected or other fees,20
+JPMorgan Chase,2023,issue,Communication tactics,19
+JPMorgan Chase,2023,issue,Unable to get your credit report or credit score,15
+JPMorgan Chase,2023,issue,Other service problem,14
+JPMorgan Chase,2023,issue,Repossession,13
+JPMorgan Chase,2023,issue,Trouble accessing funds in your mobile or digital wallet,12
+JPMorgan Chase,2023,issue,Lost or stolen check,11
+JPMorgan Chase,2023,issue,Threatened to contact someone or share information improperly,11
+JPMorgan Chase,2023,issue,Identity theft protection or other monitoring services,10
+JPMorgan Chase,2023,issue,Problem with a company's investigation into an existing issue,10
+JPMorgan Chase,2023,issue,Lost or stolen money order,9
+JPMorgan Chase,2023,issue,Wrong amount charged or received,8
+JPMorgan Chase,2023,issue,Confusing or misleading advertising or marketing,5
+JPMorgan Chase,2023,issue,Getting a line of credit,5
+JPMorgan Chase,2023,issue,Problem getting a card or closing an account,5
+JPMorgan Chase,2023,issue,Problem with a purchase or transfer,4
+JPMorgan Chase,2023,issue,Dealing with your lender or servicer,3
+JPMorgan Chase,2023,issue,Incorrect exchange rate,3
+JPMorgan Chase,2023,issue,Problem with the payoff process at the end of the loan,3
+JPMorgan Chase,2023,issue,Charged fees or interest you didn't expect,2
+JPMorgan Chase,2023,issue,"Managing, opening, or closing your mobile wallet account",2
+JPMorgan Chase,2023,issue,Problem with cash advance,2
+JPMorgan Chase,2023,issue,Trouble using the card,2
+JPMorgan Chase,2023,issue,Advertising,1
+JPMorgan Chase,2023,issue,Credit limit changed,1
+JPMorgan Chase,2023,issue,Electronic communications,1
+JPMorgan Chase,2023,issue,Excessive fees,1
+JPMorgan Chase,2023,issue,Getting the loan,1
+JPMorgan Chase,2023,issue,Money was taken from your bank account on the wrong day or for the wrong amount,1
+JPMorgan Chase,2023,issue,"Overdraft, savings, or rewards features",1
+JPMorgan Chase,2023,issue,Problem adding money,1
+JPMorgan Chase,2023,issue,Problem with overdraft,1
+JPMorgan Chase,2023,issue,Struggling to repay your loan,1
+JPMorgan Chase,2023,issue,Unauthorized withdrawals or charges,1
+JPMorgan Chase,2023,response,Closed with explanation,12248
+JPMorgan Chase,2023,response,Closed with non-monetary relief,2033
+JPMorgan Chase,2023,response,Closed with monetary relief,1333
+JPMorgan Chase,2023,timely,Yes,15615
+JPMorgan Chase,2024,total,All,19233
+JPMorgan Chase,2024,product,Checking or savings account,7036
+JPMorgan Chase,2024,product,Credit card,5276
+JPMorgan Chase,2024,product,Credit reporting or other personal consumer reports,3994
+JPMorgan Chase,2024,product,"Money transfer, virtual currency, or money service",1390
+JPMorgan Chase,2024,product,Debt collection,679
+JPMorgan Chase,2024,product,Mortgage,485
+JPMorgan Chase,2024,product,Vehicle loan or lease,304
+JPMorgan Chase,2024,product,"Payday loan, title loan, personal loan, or advance loan",32
+JPMorgan Chase,2024,product,Debt or credit management,17
+JPMorgan Chase,2024,product,Prepaid card,16
+JPMorgan Chase,2024,product,Student loan,4
+JPMorgan Chase,2024,issue,Managing an account,3892
+JPMorgan Chase,2024,issue,Improper use of your report,2143
+JPMorgan Chase,2024,issue,Problem with a purchase shown on your statement,1788
+JPMorgan Chase,2024,issue,Incorrect information on your report,1551
+JPMorgan Chase,2024,issue,Closing an account,1275
+JPMorgan Chase,2024,issue,Problem with a lender or other company charging your account,1020
+JPMorgan Chase,2024,issue,Getting a credit card,846
+JPMorgan Chase,2024,issue,"Other features, terms, or problems",841
+JPMorgan Chase,2024,issue,Fraud or scam,677
+JPMorgan Chase,2024,issue,Problem with a company's investigation into an existing problem,582
+JPMorgan Chase,2024,issue,Opening an account,501
+JPMorgan Chase,2024,issue,Closing your account,369
+JPMorgan Chase,2024,issue,"Advertising and marketing, including promotional offers",365
+JPMorgan Chase,2024,issue,Other transaction problem,349
+JPMorgan Chase,2024,issue,Fees or interest,329
+JPMorgan Chase,2024,issue,Attempts to collect debt not owed,318
+JPMorgan Chase,2024,issue,Problem caused by your funds being low,314
+JPMorgan Chase,2024,issue,Trouble during payment process,249
+JPMorgan Chase,2024,issue,Problem when making payments,234
+JPMorgan Chase,2024,issue,Trouble using your card,113
+JPMorgan Chase,2024,issue,Written notification about debt,102
+JPMorgan Chase,2024,issue,Took or threatened to take negative or legal action,97
+JPMorgan Chase,2024,issue,Unauthorized transactions or other transaction problem,95
+JPMorgan Chase,2024,issue,False statements or representation,92
+JPMorgan Chase,2024,issue,Struggling to pay mortgage,91
+JPMorgan Chase,2024,issue,Money was not available when promised,89
+JPMorgan Chase,2024,issue,Applying for a mortgage or refinancing an existing mortgage,78
+JPMorgan Chase,2024,issue,Credit monitoring or identity theft protection services,77
+JPMorgan Chase,2024,issue,Managing the loan or lease,77
+JPMorgan Chase,2024,issue,Problems at the end of the loan or lease,75
+JPMorgan Chase,2024,issue,Struggling to pay your bill,63
+JPMorgan Chase,2024,issue,Getting a loan or lease,58
+JPMorgan Chase,2024,issue,Problem with customer service,55
+JPMorgan Chase,2024,issue,Problem with fraud alerts or security freezes,49
+JPMorgan Chase,2024,issue,Communication tactics,47
+JPMorgan Chase,2024,issue,Closing on a mortgage,45
+JPMorgan Chase,2024,issue,Repossession,39
+JPMorgan Chase,2024,issue,Unexpected or other fees,28
+JPMorgan Chase,2024,issue,Confusing or missing disclosures,23
+JPMorgan Chase,2024,issue,Lost or stolen money order,21
+JPMorgan Chase,2024,issue,Trouble accessing funds in your mobile or digital wallet,19
+JPMorgan Chase,2024,issue,Threatened to contact someone or share information improperly,15
+JPMorgan Chase,2024,issue,Unable to get your credit report or credit score,13
+JPMorgan Chase,2024,issue,Wrong amount charged or received,13
+JPMorgan Chase,2024,issue,Getting a line of credit,11
+JPMorgan Chase,2024,issue,Other service problem,11
+JPMorgan Chase,2024,issue,Confusing or misleading advertising or marketing,10
+JPMorgan Chase,2024,issue,Problem with a purchase or transfer,9
+JPMorgan Chase,2024,issue,Struggling to pay your loan,9
+JPMorgan Chase,2024,issue,Electronic communications,8
+JPMorgan Chase,2024,issue,Problem with a company's investigation into an existing issue,7
+JPMorgan Chase,2024,issue,Charged fees or interest you didn't expect,6
+JPMorgan Chase,2024,issue,Identity theft protection or other monitoring services,6
+JPMorgan Chase,2024,issue,"Managing, opening, or closing your mobile wallet account",6
+JPMorgan Chase,2024,issue,Didn't provide services promised,5
+JPMorgan Chase,2024,issue,Incorrect exchange rate,3
+JPMorgan Chase,2024,issue,Problem getting a card or closing an account,3
+JPMorgan Chase,2024,issue,Unauthorized withdrawals or charges,3
+JPMorgan Chase,2024,issue,Charged upfront or unexpected fees,2
+JPMorgan Chase,2024,issue,Dealing with your lender or servicer,2
+JPMorgan Chase,2024,issue,Getting the loan,2
+JPMorgan Chase,2024,issue,Problems receiving the advance,2
+JPMorgan Chase,2024,issue,Can't contact lender or servicer,1
+JPMorgan Chase,2024,issue,Credit limit changed,1
+JPMorgan Chase,2024,issue,Getting a loan,1
+JPMorgan Chase,2024,issue,Problem adding money,1
+JPMorgan Chase,2024,issue,Problem with additional add-on products or services,1
+JPMorgan Chase,2024,issue,Problem with the payoff process at the end of the loan,1
+JPMorgan Chase,2024,issue,Struggling to repay your loan,1
+JPMorgan Chase,2024,issue,Trouble using the card,1
+JPMorgan Chase,2024,issue,Unexpected fees,1
+JPMorgan Chase,2024,issue,"Was approved for a loan, but didn't receive money",1
+JPMorgan Chase,2024,issue,"Was approved for a loan, but didn't receive the money",1
+JPMorgan Chase,2024,response,Closed with explanation,15937
+JPMorgan Chase,2024,response,Closed with non-monetary relief,2027
+JPMorgan Chase,2024,response,Closed with monetary relief,1269
+JPMorgan Chase,2024,timely,Yes,19233
+JPMorgan Chase,2025,total,All,24458
+JPMorgan Chase,2025,product,Checking or savings account,8937
+JPMorgan Chase,2025,product,Credit card,5951
+JPMorgan Chase,2025,product,Credit reporting or other personal consumer reports,4722
+JPMorgan Chase,2025,product,"Money transfer, virtual currency, or money service",1967
+JPMorgan Chase,2025,product,Debt collection,1826
+JPMorgan Chase,2025,product,Mortgage,549
+JPMorgan Chase,2025,product,Vehicle loan or lease,390
+JPMorgan Chase,2025,product,Debt or credit management,48
+JPMorgan Chase,2025,product,"Payday loan, title loan, personal loan, or advance loan",37
+JPMorgan Chase,2025,product,Prepaid card,25
+JPMorgan Chase,2025,product,Student loan,6
+JPMorgan Chase,2025,issue,Managing an account,4957
+JPMorgan Chase,2025,issue,Incorrect information on your report,2578
+JPMorgan Chase,2025,issue,Problem with a purchase shown on your statement,1780
+JPMorgan Chase,2025,issue,Improper use of your report,1731
+JPMorgan Chase,2025,issue,Closing an account,1522
+JPMorgan Chase,2025,issue,Problem with a lender or other company charging your account,1224
+JPMorgan Chase,2025,issue,"Other features, terms, or problems",1094
+JPMorgan Chase,2025,issue,Fraud or scam,860
+JPMorgan Chase,2025,issue,Problem with a company's investigation into an existing problem,816
+JPMorgan Chase,2025,issue,Took or threatened to take negative or legal action,783
+JPMorgan Chase,2025,issue,Getting a credit card,664
+JPMorgan Chase,2025,issue,Opening an account,607
+JPMorgan Chase,2025,issue,Closing your account,606
+JPMorgan Chase,2025,issue,Attempts to collect debt not owed,581
+JPMorgan Chase,2025,issue,Problem caused by your funds being low,578
+JPMorgan Chase,2025,issue,Other transaction problem,490
+JPMorgan Chase,2025,issue,"Advertising and marketing, including promotional offers",435
+JPMorgan Chase,2025,issue,Fees or interest,406
+JPMorgan Chase,2025,issue,Trouble during payment process,260
+JPMorgan Chase,2025,issue,Problem when making payments,231
+JPMorgan Chase,2025,issue,False statements or representation,226
+JPMorgan Chase,2025,issue,Trouble using your card,214
+JPMorgan Chase,2025,issue,Unauthorized transactions or other transaction problem,185
+JPMorgan Chase,2025,issue,Written notification about debt,133
+JPMorgan Chase,2025,issue,Confusing or missing disclosures,125
+JPMorgan Chase,2025,issue,Managing the loan or lease,106
+JPMorgan Chase,2025,issue,Applying for a mortgage or refinancing an existing mortgage,104
+JPMorgan Chase,2025,issue,Struggling to pay mortgage,97
+JPMorgan Chase,2025,issue,Money was not available when promised,93
+JPMorgan Chase,2025,issue,Problems at the end of the loan or lease,91
+JPMorgan Chase,2025,issue,Struggling to pay your bill,90
+JPMorgan Chase,2025,issue,Repossession,83
+JPMorgan Chase,2025,issue,Credit monitoring or identity theft protection services,82
+JPMorgan Chase,2025,issue,Communication tactics,71
+JPMorgan Chase,2025,issue,Problem with customer service,69
+JPMorgan Chase,2025,issue,Closing on a mortgage,59
+JPMorgan Chase,2025,issue,Problem with fraud alerts or security freezes,48
+JPMorgan Chase,2025,issue,Getting a loan or lease,45
+JPMorgan Chase,2025,issue,Wrong amount charged or received,31
+JPMorgan Chase,2025,issue,Unexpected or other fees,29
+JPMorgan Chase,2025,issue,Other service problem,25
+JPMorgan Chase,2025,issue,Lost or stolen money order,24
+JPMorgan Chase,2025,issue,"Managing, opening, or closing your mobile wallet account",19
+JPMorgan Chase,2025,issue,Unable to get your credit report or credit score,19
+JPMorgan Chase,2025,issue,Electronic communications,17
+JPMorgan Chase,2025,issue,Confusing or misleading advertising or marketing,16
+JPMorgan Chase,2025,issue,Problem with a purchase or transfer,16
+JPMorgan Chase,2025,issue,Threatened to contact someone or share information improperly,15
+JPMorgan Chase,2025,issue,Trouble accessing funds in your mobile or digital wallet,15
+JPMorgan Chase,2025,issue,Struggling to pay your loan,13
+JPMorgan Chase,2025,issue,Problem with a company's investigation into an existing issue,12
+JPMorgan Chase,2025,issue,Unauthorized withdrawals or charges,12
+JPMorgan Chase,2025,issue,Didn't provide services promised,8
+JPMorgan Chase,2025,issue,Identity theft protection or other monitoring services,7
+JPMorgan Chase,2025,issue,Problem with the payoff process at the end of the loan,6
+JPMorgan Chase,2025,issue,Charged upfront or unexpected fees,5
+JPMorgan Chase,2025,issue,Getting a line of credit,5
+JPMorgan Chase,2025,issue,"Overdraft, savings, or rewards features",5
+JPMorgan Chase,2025,issue,Trouble using the card,5
+JPMorgan Chase,2025,issue,Charged fees or interest you didn't expect,4
+JPMorgan Chase,2025,issue,Incorrect exchange rate,4
+JPMorgan Chase,2025,issue,Dealing with your lender or servicer,3
+JPMorgan Chase,2025,issue,Getting the loan,3
+JPMorgan Chase,2025,issue,Problem with additional add-on products or services,3
+JPMorgan Chase,2025,issue,Getting a loan,2
+JPMorgan Chase,2025,issue,Problem adding money,2
+JPMorgan Chase,2025,issue,Problems receiving the advance,2
+JPMorgan Chase,2025,issue,Can't contact lender or servicer,1
+JPMorgan Chase,2025,issue,Issues with repayment,1
+JPMorgan Chase,2025,issue,Problem getting a card or closing an account,1
+JPMorgan Chase,2025,issue,Problem with overdraft,1
+JPMorgan Chase,2025,issue,Received a loan you didn't apply for,1
+JPMorgan Chase,2025,issue,Struggling to repay your loan,1
+JPMorgan Chase,2025,issue,"Was approved for a loan, but didn't receive the money",1
+JPMorgan Chase,2025,response,Closed with explanation,20915
+JPMorgan Chase,2025,response,Closed with non-monetary relief,2042
+JPMorgan Chase,2025,response,Closed with monetary relief,1501
+JPMorgan Chase,2025,timely,Yes,24458
+JPMorgan Chase,2026,total,All,26778
+JPMorgan Chase,2026,product,Checking or savings account,9664
+JPMorgan Chase,2026,product,Credit card,7677
+JPMorgan Chase,2026,product,Credit reporting or other personal consumer reports,4400
+JPMorgan Chase,2026,product,Debt collection,1950
+JPMorgan Chase,2026,product,"Money transfer, virtual currency, or money service",1741
+JPMorgan Chase,2026,product,Mortgage,717
+JPMorgan Chase,2026,product,Vehicle loan or lease,534
+JPMorgan Chase,2026,product,Debt or credit management,36
+JPMorgan Chase,2026,product,"Payday loan, title loan, personal loan, or advance loan",36
+JPMorgan Chase,2026,product,Prepaid card,21
+JPMorgan Chase,2026,product,Student loan,2
+JPMorgan Chase,2026,issue,Managing an account,5623
+JPMorgan Chase,2026,issue,Incorrect information on your report,2709
+JPMorgan Chase,2026,issue,Problem with a purchase shown on your statement,2639
+JPMorgan Chase,2026,issue,"Other features, terms, or problems",1607
+JPMorgan Chase,2026,issue,Closing an account,1411
+JPMorgan Chase,2026,issue,Problem with a lender or other company charging your account,1334
+JPMorgan Chase,2026,issue,Improper use of your report,1318
+JPMorgan Chase,2026,issue,Problem with a company's investigation into an existing problem,980
+JPMorgan Chase,2026,issue,Took or threatened to take negative or legal action,850
+JPMorgan Chase,2026,issue,Fraud or scam,835
+JPMorgan Chase,2026,issue,Attempts to collect debt not owed,688
+JPMorgan Chase,2026,issue,"Advertising and marketing, including promotional offers",670
+JPMorgan Chase,2026,issue,Opening an account,655
+JPMorgan Chase,2026,issue,Getting a credit card,603
+JPMorgan Chase,2026,issue,Problem caused by your funds being low,583
+JPMorgan Chase,2026,issue,Closing your account,463
+JPMorgan Chase,2026,issue,Fees or interest,462
+JPMorgan Chase,2026,issue,Other transaction problem,425
+JPMorgan Chase,2026,issue,Trouble during payment process,360
+JPMorgan Chase,2026,issue,Problem when making payments,277
+JPMorgan Chase,2026,issue,Trouble using your card,259
+JPMorgan Chase,2026,issue,Written notification about debt,192
+JPMorgan Chase,2026,issue,False statements or representation,171
+JPMorgan Chase,2026,issue,Applying for a mortgage or refinancing an existing mortgage,136
+JPMorgan Chase,2026,issue,Unauthorized transactions or other transaction problem,126
+JPMorgan Chase,2026,issue,Problems at the end of the loan or lease,118
+JPMorgan Chase,2026,issue,Repossession,117
+JPMorgan Chase,2026,issue,Managing the loan or lease,115
+JPMorgan Chase,2026,issue,Struggling to pay your bill,112
+JPMorgan Chase,2026,issue,Money was not available when promised,110
+JPMorgan Chase,2026,issue,Struggling to pay mortgage,100
+JPMorgan Chase,2026,issue,Closing on a mortgage,86
+JPMorgan Chase,2026,issue,Credit monitoring or identity theft protection services,74
+JPMorgan Chase,2026,issue,Problem with customer service,67
+JPMorgan Chase,2026,issue,Getting a loan or lease,62
+JPMorgan Chase,2026,issue,Confusing or missing disclosures,46
+JPMorgan Chase,2026,issue,Problem with fraud alerts or security freezes,43
+JPMorgan Chase,2026,issue,Other service problem,31
+JPMorgan Chase,2026,issue,Communication tactics,29
+JPMorgan Chase,2026,issue,Struggling to pay your loan,26
+JPMorgan Chase,2026,issue,Problem with a company's investigation into an existing issue,25
+JPMorgan Chase,2026,issue,Wrong amount charged or received,23
+JPMorgan Chase,2026,issue,Trouble accessing funds in your mobile or digital wallet,21
+JPMorgan Chase,2026,issue,Lost or stolen money order,20
+JPMorgan Chase,2026,issue,Unexpected or other fees,20
+JPMorgan Chase,2026,issue,"Managing, opening, or closing your mobile wallet account",17
+JPMorgan Chase,2026,issue,Unable to get your credit report or credit score,15
+JPMorgan Chase,2026,issue,Debanking,12
+JPMorgan Chase,2026,issue,Unauthorized withdrawals or charges,12
+JPMorgan Chase,2026,issue,Confusing or misleading advertising or marketing,11
+JPMorgan Chase,2026,issue,Electronic communications,10
+JPMorgan Chase,2026,issue,Threatened to contact someone or share information improperly,10
+JPMorgan Chase,2026,issue,Identity theft protection or other monitoring services,9
+JPMorgan Chase,2026,issue,Problem with a purchase or transfer,9
+JPMorgan Chase,2026,issue,Didn't provide services promised,7
+JPMorgan Chase,2026,issue,Problem getting a card or closing an account,6
+JPMorgan Chase,2026,issue,Problem with the payoff process at the end of the loan,5
+JPMorgan Chase,2026,issue,Charged fees or interest you didn't expect,4
+JPMorgan Chase,2026,issue,Getting a line of credit,4
+JPMorgan Chase,2026,issue,Charged upfront or unexpected fees,3
+JPMorgan Chase,2026,issue,Incorrect exchange rate,3
+JPMorgan Chase,2026,issue,Problems receiving the advance,3
+JPMorgan Chase,2026,issue,Trouble using the card,3
+JPMorgan Chase,2026,issue,Advertising,2
+JPMorgan Chase,2026,issue,Can't contact lender or servicer,2
+JPMorgan Chase,2026,issue,Getting the loan,2
+JPMorgan Chase,2026,issue,Problem adding money,2
+JPMorgan Chase,2026,issue,Problem with additional add-on products or services,2
+JPMorgan Chase,2026,issue,Struggling to repay your loan,2
+JPMorgan Chase,2026,issue,Received a loan you didn't apply for,1
+JPMorgan Chase,2026,issue,Vehicle was damaged or destroyed the vehicle,1
+JPMorgan Chase,2026,response,Closed with explanation,21894
+JPMorgan Chase,2026,response,Closed with monetary relief,2306
+JPMorgan Chase,2026,response,Closed with non-monetary relief,1895
+JPMorgan Chase,2026,response,In progress,683
+JPMorgan Chase,2026,timely,Yes,26778
