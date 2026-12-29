@@ -8,6 +8,8 @@ A Streamlit dashboard that connects political money, regulation, company disclos
 
 **License:** [MIT](LICENSE). The license covers the code only; the underlying data comes from public sources (FEC, Senate LDA, SEC, Federal Register) under their own terms.
 
+The **Firm scorecard** tab opens first and summarizes one core firm: donations vs. lobbying, lobbying topics, filing language, enforcement actions and stock reactions to landmark events. It has no composite score.
+
 1. **Political money**: employee contributions by sector and year, top committees, donor concentration, a coordinated-giving screen, employee giving vs. company lobbying, **lobbying by issue** (Senate LDA filings: issue codes and topics such as AI, crypto and capital rules), and **which donations reach members of the banking committees** (recipient committees linked to sitting members and their House Financial Services / Senate Banking seats).
 2. **Market reaction**: event study of abnormal returns (market model, CAR, rough t-stat) with a placebo test, window comparison and all-firm reaction chart. Events can be landmark dates, the latest regulator rules from the Federal Register, or a custom date. Also a **cross-rule study** (do some agencies or rule types matter more, tested against random dates) and **enforcement actions** against single firms (SEC, CFPB, Fed, OCC; each linked to the agency release).
 3. **Filing risk language**: AI, regulatory and political language in 10-K risk sections, per 1,000 words, with the matching sentences, a peer comparison and a year-over-year view of added and dropped sentences.
@@ -24,7 +26,7 @@ A Streamlit dashboard that connects political money, regulation, company disclos
 - `refresh_data.py` pulls recent significant rules from the Federal Register API (`data/public/fed_register.csv`) and extends `data/real/prices.csv` through today.
 - `.github/workflows/refresh-data.yml` runs it daily and commits any change, which redeploys the app. Trigger it by hand from the repo's Actions tab ("Run workflow").
 - The Market tab can run its event study on any of those rules, on landmark events, or on a custom date.
-- Some data is static and refreshed by hand: `python fetch_lobbying_issues.py` (LDA issue summaries), `python build_committee_links.py` (member and committee links; hand-checked mapping inside), `data/public/ai_events.csv` and `data/public/enforcement_events.csv` (hand-checked events, each with a source link).
+- Some data is static and refreshed by hand: `python fetch_lobbying_issues.py` (LDA issue summaries and former-government-official counts), `python fetch_pac_spending.py` (company PAC contributions from FEC bulk files), `python fetch_complaints.py` (CFPB complaint counts), `python fetch_capital.py` (Fed capital requirements; needs `pdftotext`), `python fetch_comments.py` (comment letters; needs a free `REGULATIONS_GOV_API_KEY`), `python build_committee_links.py` (member and committee links; hand-checked mapping inside), `data/public/ai_events.csv` and `data/public/enforcement_events.csv` (hand-checked events, each with a source link).
 
 ## Run it
 
@@ -32,7 +34,7 @@ A Streamlit dashboard that connects political money, regulation, company disclos
 pip install -r requirements.txt
 python make_demo_data.py        # creates data/demo/*.csv
 streamlit run app.py
-pytest                          # 43 tests
+pytest
 python fetch_market_data.py     # optional: real prices + policy events for the Market tab (needs internet)
 ```
 
@@ -127,9 +129,10 @@ python evaluate_semantic.py                                      # writes data/p
 ## Structure
 
 ```
-app.py                  Streamlit UI (six tabs)
+app.py                  Streamlit UI (seven tabs)
 ui.py                   styling, plain-English explainers, takeaway text
 analysis/               Pure functions, tested independently of the UI
+  scorecard.py          one-firm summary across the other tabs
   political_money.py    sector/year totals, clusters, concentration, member linking
   market.py             event study, placebo, window comparison
   rule_study.py         cross-rule study with permutation test

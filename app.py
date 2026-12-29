@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import ui
-from analysis import ai_policy, enforcement, fairness, mitigation, federal_register as fr, filings, market, political_money as pm, rule_study, semantic, themes
+from analysis import ai_policy, complaints, enforcement, fairness, mitigation, federal_register as fr, filings, lda, market, political_money as pm, rule_study, scorecard, semantic, themes
 
 ROOT = Path(__file__).parent
 REAL, DEMO, PUBLIC = ROOT / "data" / "real", ROOT / "data" / "demo", ROOT / "data" / "public"
@@ -249,9 +249,283 @@ if all_real:
 else:
     st.caption("Parts of this dashboard are running on synthetic demo data, so the summary row is hidden.")
 
-tab1, tab2, tab3, tab_ai, tab4, tab5 = st.tabs(
-    ["Political money", "Market reaction", "Filing risk language", "AI policy & themes", "Lending fairness", "Methods & limits"]
+tab_firm, tab1, tab2, tab3, tab_ai, tab4, tab5 = st.tabs(
+    ["Firm scorecard", "Political money", "Market reaction", "Filing risk language", "AI policy & themes", "Lending fairness",
+     "Methods & limits"]
 )
+
+# ------------------------------------------------------------------ Firm scorecard
+with tab_firm:
+    demo_banner(money_is_demo or fil_is_demo or px_is_demo)
+    ui.explain(
+        "Everything the dashboard knows about one firm, on one page.",
+        "Pick a firm. Each block summarizes a tab further along, where you can see the detail and sources.",
+        "There is no overall risk score, because any way of weighting dollars, word counts and stock returns would be arbitrary. "
+        "'Not covered' means the data is missing for that firm, not that the value is zero.",
+    )
+    lbf_path, live_path = REAL / "lobbying_by_firm.csv", PUBLIC / "lobbying_spend_live.csv"
+    firm_tk = st.radio("Firm", ["GS", "JPM", "BLK"], format_func=ui.NAMES.get, horizontal=True, key="sc_firm")
+    firm = ui.NAMES[firm_tk]
+
+    st.subheader("Political money")
+    if money_is_demo or not lbf_path.exists() or "employer_year" not in summ:
+        st.info("Not covered: firm-level donations and lobbying need the real data files.")
+    else:
+        gl = scorecard.giving_and_lobbying(firm, summ["employer_year"], pd.read_csv(lbf_path))
+        if gl["donations"] is None:
+            st.info("Not covered for this firm.")
+        else:
+            span = f"{gl['years'][0]}-{gl['years'][-1]}" if len(gl["years"]) > 1 else str(gl["years"][0])
+            c1, c2, c3 = st.columns(3)
+            c1.metric(f"Employee donations, {span}", ui.money(gl["donations"]))
+            c2.metric(f"Company lobbying, {span}", ui.money(gl["lobbying"]))
+            c3.metric("Lobbying per $1 of donations", f"${gl['ratio']:.2f}" if gl["ratio"] is not None else "n/a")
+            d_yr = summ["employer_year"].query("employer == @firm").groupby("year", as_index=False)["total"].sum()
+            l_yr = pd.read_csv(lbf_path).query("firm == @firm")[["year", "spend"]]
+            if live_path.exists():   # add lobbying for years newer than the donation data
+                extra = pd.read_csv(live_path).query("firm == @firm and year > @gl['years'][-1]")[["year", "spend"]]
+                l_yr = pd.concat([l_yr, extra])
+            money_long = pd.concat([
+                d_yr.rename(columns={"total": "amount"}).assign(kind="Employee donations"),
+                l_yr.rename(columns={"spend": "amount"}).assign(kind="Company lobbying"),
+            ]).assign(year=lambda d: d["year"].astype(int).astype(str)).sort_values("year")
+            fig_m = px.bar(money_long, x="year", y="amount", color="kind", barmode="group",
+                           color_discrete_map={"Employee donations": ui.NAVY, "Company lobbying": ui.BRICK},
+                           title="Donations and lobbying by year", labels={"amount": "", "year": "", "kind": ""})
+            fig_m.update_yaxes(tickprefix="$", tickformat="~s")
+            fig_m.update_xaxes(type="category", categoryorder="category ascending")
+            fig_m.update_traces(hovertemplate="%{fullData.name}, %{x}: $%{y:,.0f}<extra></extra>")
+            fig_m.update_layout(legend=dict(orientation="h", y=-0.15), bargroupgap=0.08)
+            st.plotly_chart(fig_m, width="stretch")
+            if live_path.exists():
+                live = pd.read_csv(live_path)
+                newer = live[(live["firm"] == firm) & (live["year"] > gl["years"][-1])].sort_values("year")
+                for r in newer.itertuples():
+                    st.caption(f"Lobbying reported for {r.year}: {ui.money(r.spend)} across {r.filings} filings. "
+                               "The donation data does not cover that year, so it has no donation bar.")
+    pac_file = PUBLIC / "pac_spending.csv"
+    if pac_file.exists():
+        pac_f = pd.read_csv(pac_file).query("firm == @firm")
+        if not pac_f.empty:
+            st.subheader("Company PAC spending")
+            cyc = st.radio("Election cycle", sorted(pac_f["cycle"].unique(), reverse=True),
+                           format_func=lambda y: f"{y - 1}-{y}", horizontal=True, key="sc_cycle")
+            pc = pac_f[pac_f["cycle"] == cyc]
+            total = pc["amount"].sum()
+            camp = pc[pc["kind"] == "Candidate campaigns"]
+            c1, c2, c3 = st.columns(3)
+            c1.metric("PAC contributions", ui.money(total))
+            c2.metric("To campaigns of banking-panel members", f"{pc.loc[pc['on_banking_panel'], 'amount'].sum() / total:.0%}")
+            by_party = camp.dropna(subset=["party"]).groupby("party")["amount"].sum()
+            two = by_party.get("Republican", 0) + by_party.get("Democrat", 0)
+            c3.metric("Republican share, sitting members", f"{by_party.get('Republican', 0) / two:.0%}" if two else "n/a")
+            kinds = pc.groupby("kind", as_index=False)["amount"].sum().sort_values("amount", ascending=False)
+            fig_k = px.bar(kinds, x="amount", y="kind", orientation="h", title="Where the PAC money went",
+                           labels={"amount": "", "kind": ""})
+            fig_k.update_traces(marker_color=ui.NAVY, text=[ui.money(v) for v in kinds["amount"]], textposition="outside",
+                                cliponaxis=False, hovertemplate="%{y}: $%{x:,.0f}<extra></extra>")
+            fig_k.update_xaxes(visible=False)
+            fig_k.update_yaxes(autorange="reversed")
+            fig_k.update_layout(height=70 + 34 * len(kinds), bargap=0.3)
+            st.plotly_chart(fig_k, width="stretch")
+            with st.expander("Top PAC recipients"):
+                top_p = pc.nlargest(15, "amount")[["recipient", "kind", "member", "party", "on_banking_panel", "amount"]]
+                st.dataframe(top_p.assign(amount=top_p["amount"].map("${:,.0f}".format)).fillna("").rename(columns={
+                    "recipient": "Recipient", "kind": "Type", "member": "Member", "party": "Party",
+                    "on_banking_panel": "Banking panel", "amount": "Given"}), hide_index=True, width="stretch")
+            st.caption("From FEC bulk files. The company PAC is funded by employees, so this is where much of the 'own PAC' "
+                       "donation money goes next; do not add the two together. Members are linked by FEC candidate id, using "
+                       "today's sitting members and committee seats. Leadership PACs and parties are never counted as a member.")
+
+    topics_file = PUBLIC / "lobbying_topics.csv"
+    if topics_file.exists():
+        tp_f = scorecard.lobbying_topics(firm, pd.read_csv(topics_file))
+        if not tp_f.empty:
+            fig_t = px.bar(tp_f.head(6), x="share", y="topic", orientation="h",
+                           title=f"Lobbying topics, {int(tp_f['year'].iloc[0])}: share of activities",
+                           labels={"share": "", "topic": ""})
+            fig_t.update_traces(marker_color=ui.NAVY, texttemplate="%{x:.0%}", textposition="outside", cliponaxis=False,
+                                hovertemplate="%{y}: %{x:.1%} of activities<extra></extra>")
+            fig_t.update_xaxes(visible=False)
+            fig_t.update_yaxes(autorange="reversed")
+            fig_t.update_layout(height=70 + 34 * len(tp_f.head(6)), bargap=0.3)
+            st.plotly_chart(fig_t, width="stretch")
+
+    door_file = PUBLIC / "lobbying_revolving.csv"
+    if door_file.exists():
+        door = pd.read_csv(door_file).query("firm == @firm").sort_values("year")
+        door = door[door["year"] < pd.Timestamp.today().year]   # the current year is partial
+        if not door.empty:
+            st.subheader("Revolving door")
+            last = door.iloc[-1]
+            yr = int(last["year"])
+            c1, c2 = st.columns(2)
+            c1.metric(f"Lobbyists listed, {yr}", int(last["lobbyists"]))
+            c2.metric("Disclosed an earlier government job",
+                      f"{int(last['former_government'])} ({last['former_government'] / last['lobbyists']:.0%})")
+            long_d = door.melt(id_vars="year", value_vars=list(lda.GOV_BACKGROUND), var_name="background", value_name="people")
+            fig_d = px.bar(long_d, x="year", y="people", facet_col="background", title="Former officials by where they worked",
+                           labels={"people": "", "year": ""})
+            fig_d.update_traces(marker_color=ui.NAVY, hovertemplate="%{x}: %{y} lobbyists<extra></extra>")
+            fig_d.update_xaxes(dtick=1, tickformat="d")
+            fig_d.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
+            st.plotly_chart(fig_d, width="stretch")
+            st.caption("From the 'covered position' field of Senate lobbying filings, matched by keyword, including outside "
+                       "lobbying firms. One person can fall in more than one group. Filers may leave the field blank, so "
+                       "these counts are a floor.")
+
+    st.subheader("Filing risk language")
+    fl = scorecard.filing_language(firm, scored)
+    if fl.empty:
+        st.info("Not covered for this firm.")
+    else:
+        for col, r in zip(st.columns(len(fl)), fl.itertuples()):
+            col.metric(f"{r.category}, FY{r.year}", f"{r.per_1k:.1f}",
+                       None if pd.isna(r.change) else f"{r.change:+.1f} vs. prior filing", delta_color="off")
+        hist = scored[scored["company"] == firm].melt(
+            id_vars="year", value_vars=[f"{c}_per_1k" for c in filings.LEXICONS], var_name="category", value_name="per_1k")
+        hist = hist.assign(category=hist["category"].str.replace("_per_1k", "")).sort_values("year")
+        fig_f = px.line(hist, x="year", y="per_1k", facet_col="category", facet_col_spacing=0.07, markers=True,
+                        title="Over time (each panel has its own scale)", labels={"per_1k": "", "year": ""})
+        fig_f.update_traces(line=dict(color=ui.NAVY, width=2), marker=dict(size=8),
+                            hovertemplate="FY%{x}: %{y:.1f} per 1,000 words<extra></extra>")
+        fig_f.update_yaxes(matches=None, showticklabels=True, rangemode="tozero")
+        fig_f.update_xaxes(dtick=1, tickformat="d", tickangle=-45)
+        fig_f.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
+        st.plotly_chart(fig_f, width="stretch")
+        st.caption("Mentions per 1,000 words in the 10-K risk factors. It measures how much a topic is discussed, not how risky the firm is.")
+
+    st.subheader("Enforcement actions")
+    enf_file = PUBLIC / "enforcement_events.csv"
+    if not enf_file.exists() or px_is_demo:
+        st.info("Not covered without the real data files.")
+    else:
+        enf_all = enforcement.load_events(enf_file)
+        es = scorecard.enforcement_summary(firm_tk, enf_all)
+        if not es["count"]:
+            st.info(f"No actions against {firm} are on this list. The list is hand-checked and not complete.")
+        else:
+            # same defaults as the Market tab: vs. XLF, 1 day before to 5 after
+            tbl_f, _ = enforcement_cached(prices_saved, enf_all, "XLF", 1, 5)
+            mine = tbl_f[tbl_f["ticker"] == firm_tk] if not tbl_f.empty else tbl_f
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Actions on the list", es["count"])
+            c2.metric("Total money", ui.money(es["amount"]) if es["amount"] < 1e9 else f"${es['amount'] / 1e9:.1f}B")
+            c3.metric("Average abnormal return", f"{mine['car'].mean():+.1%}" if len(mine) else "n/a")
+            st.dataframe(
+                enf_all[enf_all["ticker"] == firm_tk].assign(date=lambda d: d["date"].dt.strftime("%Y-%m-%d"))[["date", "agency", "event", "url"]]
+                .rename(columns={"date": "Date", "agency": "Agency", "event": "Action", "url": "Source"}),
+                hide_index=True, width="stretch", column_config={"Source": st.column_config.LinkColumn("Source", display_text="open")})
+            st.caption(f"The average uses the {len(mine)} action(s) with enough price history, against the financials fund (XLF), "
+                       "from 1 day before to 5 days after. A handful of events is too few to draw a conclusion.")
+
+    comp_file = PUBLIC / "complaints.csv"
+    if comp_file.exists():
+        st.subheader("Consumer complaints")
+        comp = pd.read_csv(comp_file).query("firm == @firm")
+        yearly = comp[comp["dimension"] == "total"].sort_values("year")
+        done = yearly[(yearly["year"] < pd.Timestamp.today().year) & (yearly["complaints"] > 0)]
+        if done.empty:
+            st.info(f"Not covered: the CFPB database has no entry for {firm}, which does not sell the consumer products it tracks.")
+        else:
+            yr = int(done["year"].iloc[-1])
+            now = comp[comp["year"] == yr]
+            prior = done.loc[done["year"] == yr - 1, "complaints"]
+            relief = complaints.relief_share(now)
+            timely = now[now["dimension"] == "timely"]
+            c1, c2, c3 = st.columns(3)
+            c1.metric(f"Complaints, {yr}", f"{int(done['complaints'].iloc[-1]):,}",
+                      f"{done['complaints'].iloc[-1] / prior.iloc[0] - 1:+.0%} vs. {yr - 1}" if len(prior) else None,
+                      delta_color="off")
+            c2.metric("Closed with relief", f"{relief:.0%}" if relief is not None else "n/a")
+            c3.metric("Answered on time", f"{timely.loc[timely['category'] == 'Yes', 'complaints'].sum() / timely['complaints'].sum():.0%}"
+                      if timely["complaints"].sum() else "n/a")
+            fig_c = px.bar(done, x="year", y="complaints", title="Complaints received, complete years", labels={"complaints": "", "year": ""})
+            fig_c.update_traces(marker_color=ui.NAVY, hovertemplate="%{x}: %{y:,} complaints<extra></extra>")
+            fig_c.update_xaxes(dtick=1, tickformat="d")
+            fig_c.update_layout(height=300)
+            st.plotly_chart(fig_c, width="stretch")
+            for col, dim, title in zip(st.columns(2), ["product", "issue"], ["Top products", "Top issues"]):
+                top = now[now["dimension"] == dim].nlargest(5, "complaints")
+                col.markdown(f"**{title}, {yr}**")
+                col.dataframe(top[["category", "complaints"]].rename(columns={"category": title[4:-1].title(), "complaints": "Complaints"}),
+                              hide_index=True, width="stretch")
+            st.caption("From the CFPB Consumer Complaint Database. Complaints are consumers' reports, not findings, and are not "
+                       "adjusted for firm size, so do not rank firms by the raw count.")
+
+    cap_file = PUBLIC / "capital_requirements.csv"
+    if cap_file.exists():
+        st.subheader("Stress test capital requirements")
+        cap = pd.read_csv(cap_file).query("firm == @firm").sort_values("year")
+        if cap.empty:
+            st.info(f"Not covered: {firm} is not a bank and is not part of the Federal Reserve's stress test.")
+        else:
+            last = cap.iloc[-1]
+            prev = cap.iloc[-2] if len(cap) > 1 else None
+            for col, (key, label) in zip(st.columns(3), [("total", "Required CET1 capital ratio"),
+                                                         ("scb", "Stress capital buffer"), ("gsib", "Big-bank surcharge")]):
+                col.metric(f"{label}, {int(last['year'])}", f"{last[key]:.1f}%",
+                           None if prev is None or round(last[key] - prev[key], 1) == 0 else f"{last[key] - prev[key]:+.1f} pts vs. {int(prev['year'])}",
+                           delta_color="off")
+            labels = {"minimum": "Minimum", "scb": "Stress capital buffer", "gsib": "Big-bank (G-SIB) surcharge"}
+            parts = cap.melt(id_vars="year", value_vars=list(labels), var_name="part", value_name="pct").replace({"part": labels})
+            fig_cap = px.bar(parts, x="year", y="pct", color="part", title="What the requirement is made of",
+                             color_discrete_map={"Minimum": "#C9D1D9", "Stress capital buffer": ui.BRICK,
+                                                 "Big-bank (G-SIB) surcharge": ui.NAVY},
+                             labels={"pct": "", "year": "", "part": ""})
+            fig_cap.update_traces(texttemplate="%{y:.1f}", hovertemplate="%{fullData.name}, %{x}: %{y:.1f}%<extra></extra>",
+                                  marker_line=dict(width=2, color="#FAF9F6"))
+            fig_cap.update_xaxes(dtick=1, tickformat="d")
+            fig_cap.update_yaxes(ticksuffix="%")
+            fig_cap.update_layout(legend=dict(orientation="h", y=-0.15))
+            st.plotly_chart(fig_cap, width="stretch")
+            st.caption("Common equity tier 1 capital as a share of risk-weighted assets, from the Federal Reserve's annual "
+                       "[Large Bank Capital Requirements]({}) report. In February 2026 the Board froze stress capital buffers "
+                       "until 2027, so the 2026 buffer repeats 2025.".format(last["url"]))
+
+    letters_file = PUBLIC / "comment_letters.csv"
+    if letters_file.exists():
+        st.subheader("Comment letters on proposed rules")
+        letters = pd.read_csv(letters_file).query("firm == @firm").sort_values("date", ascending=False)
+        if letters.empty:
+            st.info(f"No letters with {firm} in the title were found on Regulations.gov.")
+        else:
+            st.dataframe(letters[["date", "agency", "title", "url"]].rename(columns={
+                "date": "Posted", "agency": "Agency", "title": "Letter", "url": "Source"}), hide_index=True, width="stretch",
+                column_config={"Source": st.column_config.LinkColumn("Source", display_text="open")})
+        st.caption("Only letters on Regulations.gov whose title names the firm. Letters filed on an agency's own site, "
+                   "including the SEC's, or through a trade group are not here.")
+
+    st.subheader("Stock reaction to landmark events")
+    if px_is_demo or firm_tk not in prices_saved.columns:
+        st.info("Not covered without the real data files.")
+    else:
+        rows = []
+        for ev in events_saved.itertuples():
+            try:
+                res = market.event_study(prices_saved, firm_tk, "XLF", ev.date)
+            except ValueError:
+                continue
+            rows.append({"Date": ev.date, "Event": ev.event, "car": res["car"], "t-stat": f"{res['t_stat']:.2f}"})
+        if rows:
+            react = pd.DataFrame(rows).sort_values("Date")
+            react["label"] = react["Date"] + "  " + react["Event"]
+            fig_r = px.bar(react, x="car", y="label", orientation="h", title="Abnormal return around each event",
+                           labels={"car": "", "label": ""})
+            fig_r.update_traces(marker_color=[ui.TEAL if v >= 0 else ui.BRICK for v in react["car"]],
+                                texttemplate="%{x:+.1%}", textposition="outside", cliponaxis=False,
+                                hovertemplate="%{y}: %{x:+.1%}<extra></extra>")
+            pad = max(react["car"].abs().max() * 1.3, 0.01)
+            fig_r.update_xaxes(range=[-pad, pad], tickformat=".0%", zeroline=True, zerolinecolor="#6B6558")
+            fig_r.update_yaxes(autorange="reversed")
+            fig_r.update_layout(height=80 + 38 * len(react), bargap=0.3)
+            st.plotly_chart(fig_r, width="stretch")
+            with st.expander("Table with t-stats"):
+                st.dataframe(react[["Date", "Event", "car", "t-stat"]].assign(car=react["car"].map("{:+.1%}".format))
+                             .rename(columns={"car": "Abnormal return"}), hide_index=True, width="stretch")
+            st.caption("Return relative to the financials fund (XLF). Association around a date, not proof the event caused it.")
+        else:
+            st.info("Not enough price data around these events.")
 
 # ------------------------------------------------------------------ Tab 1
 with tab1:
