@@ -453,6 +453,36 @@ with tab_firm:
             st.caption("From the CFPB Consumer Complaint Database. Complaints are consumers' reports, not findings, and are not "
                        "adjusted for firm size, so do not rank firms by the raw count.")
 
+    cap_file = PUBLIC / "capital_requirements.csv"
+    if cap_file.exists():
+        st.subheader("Stress test capital requirements")
+        cap = pd.read_csv(cap_file).query("firm == @firm").sort_values("year")
+        if cap.empty:
+            st.info(f"Not covered: {firm} is not a bank and is not part of the Federal Reserve's stress test.")
+        else:
+            last = cap.iloc[-1]
+            prev = cap.iloc[-2] if len(cap) > 1 else None
+            for col, (key, label) in zip(st.columns(3), [("total", "Required CET1 capital ratio"),
+                                                         ("scb", "Stress capital buffer"), ("gsib", "Big-bank surcharge")]):
+                col.metric(f"{label}, {int(last['year'])}", f"{last[key]:.1f}%",
+                           None if prev is None or round(last[key] - prev[key], 1) == 0 else f"{last[key] - prev[key]:+.1f} pts vs. {int(prev['year'])}",
+                           delta_color="off")
+            labels = {"minimum": "Minimum", "scb": "Stress capital buffer", "gsib": "Big-bank (G-SIB) surcharge"}
+            parts = cap.melt(id_vars="year", value_vars=list(labels), var_name="part", value_name="pct").replace({"part": labels})
+            fig_cap = px.bar(parts, x="year", y="pct", color="part", title="What the requirement is made of",
+                             color_discrete_map={"Minimum": "#C9D1D9", "Stress capital buffer": ui.BRICK,
+                                                 "Big-bank (G-SIB) surcharge": ui.NAVY},
+                             labels={"pct": "", "year": "", "part": ""})
+            fig_cap.update_traces(texttemplate="%{y:.1f}", hovertemplate="%{fullData.name}, %{x}: %{y:.1f}%<extra></extra>",
+                                  marker_line=dict(width=2, color="#FAF9F6"))
+            fig_cap.update_xaxes(dtick=1, tickformat="d")
+            fig_cap.update_yaxes(ticksuffix="%")
+            fig_cap.update_layout(legend=dict(orientation="h", y=-0.15))
+            st.plotly_chart(fig_cap, width="stretch")
+            st.caption("Common equity tier 1 capital as a share of risk-weighted assets, from the Federal Reserve's annual "
+                       "[Large Bank Capital Requirements]({}) report. In February 2026 the Board froze stress capital buffers "
+                       "until 2027, so the 2026 buffer repeats 2025.".format(last["url"]))
+
     st.subheader("Stock reaction to landmark events")
     if px_is_demo or firm_tk not in prices_saved.columns:
         st.info("Not covered without the real data files.")
