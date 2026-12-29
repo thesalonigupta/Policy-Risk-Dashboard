@@ -6,9 +6,19 @@ A Streamlit dashboard that connects political money, regulation, company disclos
 
 **Built:** October 2026 (deployed on Streamlit Community Cloud, Oct 19, 2026). Market data and Federal Register rules refresh daily; see *Keeping it fresh* below.
 
-**License:** [MIT](LICENSE). The license covers the code only; the underlying data comes from public sources (FEC, Senate LDA, SEC, Federal Register) under their own terms.
+**License:** [MIT](LICENSE). The license covers the code only; the underlying data comes from public sources (FEC, Senate LDA, SEC, Federal Register, CFPB, Federal Reserve) under their own terms.
 
-The **Firm scorecard** tab opens first and summarizes one core firm: donations vs. lobbying, lobbying topics, filing language, enforcement actions and stock reactions to landmark events. It has no composite score.
+The **Firm scorecard** tab opens first and summarizes one core firm. It has no composite score. It shows:
+
+- employee donations vs. company lobbying, and lobbying topics
+- **company PAC contributions** for 2023-24 and 2025-26 (FEC bulk files)
+- **revolving door**: lobbyists who disclosed an earlier government job (Senate LDA filings; counts only, no names)
+- filing risk language over time and enforcement actions
+- **consumer complaints** (CFPB database; no BlackRock entry)
+- **stress test capital requirements**, 2022-2026 (Federal Reserve; BlackRock is not a bank)
+- stock reactions to landmark events
+
+The other tabs:
 
 1. **Political money**: employee contributions by sector and year, top committees, donor concentration, a coordinated-giving screen, employee giving vs. company lobbying, **lobbying by issue** (Senate LDA filings: issue codes and topics such as AI, crypto and capital rules), and **which donations reach members of the banking committees** (recipient committees linked to sitting members and their House Financial Services / Senate Banking seats).
 2. **Market reaction**: event study of abnormal returns (market model, CAR, rough t-stat) with a placebo test, window comparison and all-firm reaction chart. Events can be landmark dates, the latest regulator rules from the Federal Register, or a custom date. Also a **cross-rule study** (do some agencies or rule types matter more, tested against random dates) and **enforcement actions** against single firms (SEC, CFPB, Fed, OCC; each linked to the agency release).
@@ -26,7 +36,8 @@ The **Firm scorecard** tab opens first and summarizes one core firm: donations v
 - `refresh_data.py` pulls recent significant rules from the Federal Register API (`data/public/fed_register.csv`) and extends `data/real/prices.csv` through today.
 - `.github/workflows/refresh-data.yml` runs it daily and commits any change, which redeploys the app. Trigger it by hand from the repo's Actions tab ("Run workflow").
 - The Market tab can run its event study on any of those rules, on landmark events, or on a custom date.
-- Some data is static and refreshed by hand: `python fetch_lobbying_issues.py` (LDA issue summaries and former-government-official counts), `python fetch_pac_spending.py` (company PAC contributions from FEC bulk files), `python fetch_complaints.py` (CFPB complaint counts), `python fetch_capital.py` (Fed capital requirements; needs `pdftotext`), `python fetch_comments.py` (comment letters; needs a free `REGULATIONS_GOV_API_KEY`), `python build_committee_links.py` (member and committee links; hand-checked mapping inside), `data/public/ai_events.csv` and `data/public/enforcement_events.csv` (hand-checked events, each with a source link).
+- Some data is static and refreshed by hand: `python fetch_lobbying_issues.py` (LDA issue summaries and former-government-official counts), `python fetch_pac_spending.py` (company PAC contributions from FEC bulk files), `python fetch_complaints.py` (CFPB complaint counts), `python fetch_capital.py` (Fed capital requirements; needs `pdftotext`), `python build_committee_links.py` (member and committee links; hand-checked mapping inside), `data/public/ai_events.csv` and `data/public/enforcement_events.csv` (hand-checked events, each with a source link).
+- `fetch_comments.py` searches Regulations.gov for the firms' comment letters. It is not in use: no data has been fetched, so the dashboard hides that section. It needs a free `REGULATIONS_GOV_API_KEY`.
 
 ## Run it
 
@@ -143,13 +154,18 @@ analysis/               Pure functions, tested independently of the UI
   ai_policy.py          AI events, language density, event reactions
   themes.py             first-mention table and topic model
   semantic.py           meaning-based scoring tested against keywords (offline; app reads the results)
-  lda.py                Senate lobbying filings by issue
+  lda.py                Senate lobbying filings by issue, and former government officials
+  pac.py                company PAC contributions
+  complaints.py         CFPB complaint counts
+  capital.py            Fed capital requirements
+  comments.py           comment letter search (not in use)
   fairness.py           model training and fairness audit
   mitigation.py         reweighing, feature ablation, cutoff trade-offs
 data/public/            aggregates and hand-checked event lists (safe to publish)
 data/real/              public-source data the app uses (donor-level file is gitignored)
 refresh_data.py         daily refresh (rules, prices); run by GitHub Actions
 fetch_filings.py, fetch_lobbying_issues.py, build_committee_links.py, build_public_summaries.py
+fetch_pac_spending.py, fetch_complaints.py, fetch_capital.py, fetch_comments.py
 make_label_sample.py, evaluate_semantic.py   draw labeling samples; score methods against hand labels
 data/labels/            hand-labeled sentences and sampling weights; docs/labeling_guide.md has the rules
 make_demo_data.py       synthetic data generator (with planted signals the tests check)
